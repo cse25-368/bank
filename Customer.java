@@ -1,14 +1,35 @@
+import java.util.ArrayList;
+
 abstract class Customer {
     private String name;
     private String id;
-    private int number;
+    private String number;
     private String address;
     private String password;
+private ArrayList<TransactionHistory> transactions;
+private String individualID;
+private String organisationID;
 
-    public Customer(){
+    public Customer(String name, String id, String number, String address, String password, String individualID, String organisationID){
+this.name=name;
+this.id=id;
+this.number=number;
+this.address=address;
+this.password=password;
+this.individualID=individualID;
     }
 
-    public Customer(int number, String password) {
+    public Customer(String name, String id, String number, String address, String password, String organisationID){
+this.name=name;
+this.id=id;
+this.number=number;
+this.address=address;
+this.password=password;
+this.organisationID=organisationID;
+    }
+
+
+    public Customer(String number, String password) {
         this.number = number;
         this.password = password;
     }
@@ -30,11 +51,11 @@ abstract class Customer {
         this.id = id;
     }
     
-    public int getNumber() {
+    public String getNumber() {
         return number;
     }
 
-    public void setNumber(int number) {
+    public void setNumber(String number) {
         this.number = number;
     }
     
@@ -55,7 +76,7 @@ abstract class Customer {
     }
 
     public String toString(){
-        String s="Customer Information\n"+"Name: " + name +
+        String s="Customer Information"+"\nName: " + name +
           "\nID: " + id +
           "\nNumber: " + number + 
           "\nAddress: " + address;

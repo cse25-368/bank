@@ -4,9 +4,10 @@ public class Organisation extends Customer {
     private String fax;
     private String tradingName;
 
-    public Organisation(){
-        super();
-    }
+     public Organisation(String name, String id, String number, String address, String password, String organisationID, String tradingName){
+super(name, id, number, address, password ,organisationID);
+this.tradingName=tradingName;
+}
 
     public String getEmail() {
         return email;
@@ -32,10 +33,12 @@ public class Organisation extends Customer {
         this.tradingName = tradingName;
     }
 
+@Override
     public String toString() {
         String s="Organisation Information\n"+"Email: " + email +
           "\nFax: " + fax +
           "\nTrading Name: " + tradingName;
         return s;
     }
+
 }
