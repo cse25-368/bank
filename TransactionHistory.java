@@ -8,11 +8,11 @@ private LocalDate date;
 private LocalTime time;
 private double amount;
 
-public TransactionHistory(String transaction, LocalDate date, LocalTime time, double amount){
+public TransactionHistory(String transaction, double amount){
 
 this.transaction=transaction;
-this.date=date;
-this.time=time;
+this.date=LocalDate.now();
+this.time=LocalTime.now();
 this.amount=amount;
 
 }
@@ -29,7 +29,8 @@ public LocalDate getDate(){
 return date;
 }
 
-public void setDate(LocalDate date){
+public void setDate(){
+LocalDate date = LocalDate.now();
 this.date=date;
 }
 
@@ -37,7 +38,8 @@ public LocalTime getTime(){
 return time;
 }
 
-public void setTime(LocalTime time){
+public void setTime(){
+LocalTime time = LocalTime.now();
 this.time=time;
 }
 

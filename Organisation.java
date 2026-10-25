@@ -1,13 +1,25 @@
 public class Organisation extends Customer {
     
+    private String organisationID;
     private String email;
     private String fax;
     private String tradingName;
 
-     public Organisation(String name, String id, String number, String address, String password, String organisationID, String tradingName){
-super(name, id, number, address, password ,organisationID);
+     public Organisation(String name, String id, String number, String address, String password, String organisationID, String email, String fax, String tradingName) {
+super(name, id, number, address, password);
+this.organisationID=organisationID;
+this.email=email;
+this.fax=fax;
 this.tradingName=tradingName;
 }
+
+    public String getOrganisationID() {
+        return organisationID;
+    }
+
+    public void setOrganisationID(String organisationID) {
+        this.organisationID = organisationID;
+    }
 
     public String getEmail() {
         return email;

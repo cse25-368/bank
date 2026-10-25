@@ -8,37 +8,39 @@ public InvestmentAccount(Customer id, String accountNo, String branchName,  doub
 
 super(id, accountNo, branchName, balance);
 
-openingBalance=INITIAL_DEPOSIT;
+this.setBalance(INITIAL_DEPOSIT);
 }
 
 @Override
 public void deposit(double INITIAL_DEPOSIT){
-this.balance=this.balance+INITIAL_DEPOSIT;
+super.deposit(INITIAL_DEPOSIT);
 }
 
-/*public void withdraw(double amount){
+public void withdraw(double amount){
 
-if (this.balance >= amount){
+if (getBalance() >= amount){
 
-this.balance = this.balance - amount;
+setBalance(getBalance() - amount);
 
 }else{
 System.out.println("ERROR: Insufficient funds!");
 }
 }
 
+
 public void calculateInterest(){
-double interest=this.balance*INTEREST_RATE;
-this.balance=this.balance+interest;
+double interest=getBalance()*INTEREST_RATE;
+setBalance(getBalance() + interest);
 //return interest add to ArrayList or return
 
 }
 
+
 @Override
 public String toString(){
-String s="Customer Information" + "\n\nAccount Number: "+accountNo+"\nBranch Name: "+branchName+ "Balance: "+balance;
+String s="Customer Information" + "\n\nAccount Number: "+getAccountNo()+"\nBranch Name: "+getBranchName()+ "Balance: "+getBalance();
 return s; 
-}*/
+}
 
 
 

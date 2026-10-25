@@ -7,19 +7,19 @@ public SavingsAccount(Customer id, String accountNo, String branchName,  double 
 super(id, accountNo, branchName, balance);
 }
 
-/*
+
 public void calculateInterest(){
-double interest=this.balance*INTEREST_RATE;
-this.balance=this.balance+interest;
+double interest=getBalance()*INTEREST_RATE;
+setBalance(getBalance() + interest);
 //return interest add to ArrayList or return
 
 }
 
 @Override
 public String toString(){
-String s="Customer Information" + "\n\nAccount Number: "+accountNo+"\nBranch Name: "+branchName+ "Balance: "+balance;
+String s="Customer Information" + "\n\nAccount Number: "+getAccountNo()+"\nBranch Name: "+getBranchName()+ "Balance: "+getBalance();
 return s; 
 }
-*/
+
 
 }

@@ -19,22 +19,23 @@ public Individual getSalary(){
 return salary;
 }
 
-/*public void withdraw(double amount){
+public void withdraw(double amount){
 
-if (this.balance >= amount){
+if (getBalance() >= amount){
 
-this.balance = this.balance - amount;
+setBalance(getBalance() - amount);
 
 }else{
 System.out.println("ERROR: Insufficient funds!");
 }
+indId.addTransaction("Withdraw", amount);
 }
 
 @Override
 public String toString(){
-String s="Customer Information" + "\n\nAccount Number: "+accountNo+"\nBranch Name: "+branchName+ "Balance: "+balance;
+String s="Customer Information" + "\n\nAccount Number: "+getAccountNo()+"\nBranch Name: "+getBranchName()+ "Balance: "+getBalance();
 return s; 
-}*/
+}
 
 
 }

@@ -5,7 +5,6 @@ private String accountNo;
 private double balance;
 private Customer id;
 
-
 public Account(Customer id, String accountNo, String branchName,  double balance){
  this.id=id;
 this.accountNo=accountNo;
@@ -42,19 +41,24 @@ return balance;
 }
 
 public void setBalance(double deposit){
-this.balance = this.balance + deposit;
 
+this.balance+= deposit;
+
+id.addTransaction("Deposit", deposit);
 }
+
 
 public void deposit(double deposit){
 
 if (deposit > 0){
-this.balance = this.balance + deposit;
+this.balance+= deposit;
 }
 else{
 System.out.println("ERROR: Invalid transaction amount!");
 }
+id.addTransaction("Deposit", deposit);
 }
+
 
 /*public String determineAccountType(){
 

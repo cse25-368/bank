@@ -6,28 +6,22 @@ abstract class Customer {
     private String number;
     private String address;
     private String password;
-private ArrayList<TransactionHistory> transactions;
-private String individualID;
-private String organisationID;
+private ArrayList<TransactionHistory> history;
 
-    public Customer(String name, String id, String number, String address, String password, String individualID, String organisationID){
+    public Customer(String name, String id, String number, String address, String password){
 this.name=name;
 this.id=id;
 this.number=number;
 this.address=address;
 this.password=password;
-this.individualID=individualID;
+this.history = new ArrayList<>();
     }
 
-    public Customer(String name, String id, String number, String address, String password, String organisationID){
-this.name=name;
-this.id=id;
-this.number=number;
-this.address=address;
-this.password=password;
-this.organisationID=organisationID;
-    }
 
+public void addTransaction(String transaction, double amount){
+history.add(new TransactionHistory(transaction, amount));
+
+}
 
     public Customer(String number, String password) {
         this.number = number;
@@ -79,7 +73,8 @@ this.organisationID=organisationID;
         String s="Customer Information"+"\nName: " + name +
           "\nID: " + id +
           "\nNumber: " + number + 
-          "\nAddress: " + address;
+          "\nAddress: " + address+
+          "\nCustomer History: " + history;
   return s;
     }
 }
