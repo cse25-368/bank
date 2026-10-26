@@ -1,6 +1,9 @@
+import java.time.LocalDate;
+
 public class SavingsAccount extends Account implements InterestPayable{
 
 private static final double INTEREST_RATE=0.0005;
+private Customer id;
 
 public SavingsAccount(Customer id, String accountNo, String branchName,  double balance){
 
@@ -9,9 +12,13 @@ super(id, accountNo, branchName, balance);
 
 
 public void calculateInterest(){
-double interest=getBalance()*INTEREST_RATE;
+LocalDate today = LocalDate.now();
+
+    if(today.getDayOfMonth() == 28){
+    double interest=getBalance()*INTEREST_RATE;
 setBalance(getBalance() + interest);
-//return interest add to ArrayList or return
+id.addTransaction("Interest", interest);    
+    }
 
 }
 

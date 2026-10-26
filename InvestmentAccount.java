@@ -2,18 +2,18 @@ public class InvestmentAccount extends Account implements InterestPayable{
 
 private final double INTEREST_RATE=0.05;
 private static final double INITIAL_DEPOSIT=500;
+private Customer id;
 private double openingBalance;
 
-public InvestmentAccount(Customer id, String accountNo, String branchName,  double balance, double INITIAL_DEPOSIT){
+public InvestmentAccount(Customer id, String accountNo, String branchName,  double balance, double initialDeposit){
 
 super(id, accountNo, branchName, balance);
 
-this.setBalance(INITIAL_DEPOSIT);
+if(initialDeposit==INITIAL_DEPOSIT){
+this.openingBalance = INITIAL_DEPOSIT;
 }
+this.setBalance(openingBalance);
 
-@Override
-public void deposit(double INITIAL_DEPOSIT){
-super.deposit(INITIAL_DEPOSIT);
 }
 
 public void withdraw(double amount){
@@ -21,7 +21,7 @@ public void withdraw(double amount){
 if (getBalance() >= amount){
 
 setBalance(getBalance() - amount);
-
+id.addTransaction("Withdraw", amount);
 }else{
 System.out.println("ERROR: Insufficient funds!");
 }
@@ -31,7 +31,7 @@ System.out.println("ERROR: Insufficient funds!");
 public void calculateInterest(){
 double interest=getBalance()*INTEREST_RATE;
 setBalance(getBalance() + interest);
-//return interest add to ArrayList or return
+id.addTransaction("Interest", interest);
 
 }
 

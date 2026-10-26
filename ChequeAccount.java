@@ -19,16 +19,38 @@ public Individual getSalary(){
 return salary;
 }
 
+public boolean isIndividual() {
+    return indId != null;
+}
+
+public boolean isOrganisation() {
+    return orgId != null;
+}
+
+public String getHolderType() {
+    if (isIndividual()) {
+        return "Individual";
+    } else {
+        return "Organisation";
+    }
+}
+
 public void withdraw(double amount){
 
 if (getBalance() >= amount){
 
 setBalance(getBalance() - amount);
+if (getHolderType().equals("Individual")) {
+    indId.addTransaction("Withdraw", amount);
+
+} else {
+    orgId.addTransaction("Withdraw", amount);
+}
 
 }else{
 System.out.println("ERROR: Insufficient funds!");
 }
-indId.addTransaction("Withdraw", amount);
+
 }
 
 @Override
