@@ -5,7 +5,8 @@ public class Organisation extends Customer {
     private String fax;
     private String tradingName;
 
-     public Organisation(String name, String id, String number, String address, String password, String organisationID, String email, String fax, String tradingName) {
+     public Organisation(String name, String id, String number, String address, String password, String organisationID, 
+        String email, String fax, String tradingName) {
 super(name, id, number, address, password);
 this.organisationID=organisationID;
 this.email=email;

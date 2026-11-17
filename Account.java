@@ -59,18 +59,6 @@ System.out.println("ERROR: Invalid transaction amount!");
 id.addTransaction("Deposit", deposit);
 }
 
-
-/*public String determineAccountType(){
-
-if((this.investmentId==null && this.savingsId==null) && this.chequeId != null){
-type="Cheque Account";}
-else if(((this.chequeId==null && this.savingsId==null) && this.investmentId!= null)){
-type="Investment Account";}
-else {type="Savings Account";}
-return type;
-
-}*/
-
 public String toString(){
 
 String s="Customer Information" +"\n\nBranch Name: "+branchName+ "\nAccount Number: "+accountNo;

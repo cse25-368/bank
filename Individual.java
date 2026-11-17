@@ -4,7 +4,8 @@ public class Individual extends Customer{
     private double salary;
 private Employer employer;
 
-    public Individual(String name, String id, String number, String address, String password, String individualID, String surname, double salary, Employer employer){
+    public Individual(String name, String id, String number, String address, String password, String individualID, String surname, double salary,
+         Employer employer){
 super(name, id, number, address, password);
 this.individualID=individualID;
  this.surname = surname;
