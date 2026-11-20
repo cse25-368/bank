@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="283.0" prefWidth="423.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WithdrawController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="283.0" prefWidth="423.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.WithdrawController">
    <children>
       <Label fx:id="amountLabel" layoutX="76.0" layoutY="94.0" prefHeight="26.0" prefWidth="54.0" text="Amount:" />
       <TextField fx:id="withdrawAmount" layoutX="157.0" layoutY="90.0" prefHeight="33.0" prefWidth="150.0" />
