@@ -1,0 +1,17 @@
+create database acc_db; go
+
+use acc_db; go
+
+create table customer(
+ID varchar(9) primary key, CustomerType varchar(15), password varchar(30), FirstName varchar(30),
+LastName varchar(30), Contact varchar(8), Address varchar(50), Other varchar (50)
+);
+
+create table account(
+AccNo varchar (6) primary key,  CustomerID  varchar(9) foreign key references customer(id),
+AccType varchar(30), BranchName varchar(30), Balance decimal
+);
+
+create table transactions(
+Type varchar(30), Amount decimal, Date date, Time time
+);

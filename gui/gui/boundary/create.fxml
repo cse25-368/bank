@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="447.0" prefWidth="599.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.controller.CreateAccountController">
+   <children>
+      <Label fx:id="nameLabel" layoutX="75.0" layoutY="171.0" text="Name" />
+      <Label fx:id="idLabel" layoutX="85.0" layoutY="241.0" text="ID" />
+      <Label fx:id="numberLabel" layoutX="75.0" layoutY="275.0" text="Number" />
+      <Label fx:id="addressLabel" layoutX="72.0" layoutY="319.0" prefHeight="18.0" prefWidth="50.0" text="Address" />
+      <Label fx:id="passwordLabel" layoutX="79.0" layoutY="369.0" text="Password" />
+      <RadioButton fx:id="individualLabel" layoutX="54.0" layoutY="55.0" mnemonicParsing="false" text="Individual" />
+      <RadioButton fx:id="organisationLabel" layoutX="54.0" layoutY="89.0" mnemonicParsing="false" text="Organisation" />
+      <Label fx:id="surnameLabel" layoutX="75.0" layoutY="205.0" text="Surname" />
+      <Label layoutX="46.0" layoutY="26.0" text="Create an account for:" />
+      <Label layoutX="54.0" layoutY="123.0" text="Please input your details." />
+      <TextField fx:id="name" layoutX="145.0" layoutY="167.0" />
+      <TextField fx:id="surname" layoutX="146.0" layoutY="201.0" />
+      <TextField fx:id="id" layoutX="146.0" layoutY="237.0" />
+      <TextField fx:id="number" layoutX="147.0" layoutY="271.0" />
+      <TextArea fx:id="address" layoutX="146.0" layoutY="305.0" prefHeight="46.0" prefWidth="203.0" />
+      <TextField fx:id="password" layoutX="147.0" layoutY="365.0" />
+   </children>
+</AnchorPane>

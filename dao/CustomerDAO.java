@@ -1,0 +1,81 @@
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class CustomerDAO{
+
+    //creating an account for individual
+    public boolean createAccount(String id, String type, String password, String name, String surname, String number, 
+        String address, String employer){
+
+String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1,id );
+            ps.setString(2, type);
+            ps.setString(3, password);
+            ps.setString(4, name);
+            ps.setString(5, surname);
+	   ps.setString(6, number);
+	ps.setString(7, address);	 
+ps.setString(8, employer);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+ //creating an account for organisation
+    public boolean createAccount(String id, String type, String password, String name, String number, 
+        String address, String tradeName){
+
+String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1,id );
+            ps.setString(2, type);
+            ps.setString(3, password);
+            ps.setString(4, name);
+            ps.setString(5, number);
+	   ps.setString(6, address);
+	ps.setString(7, tradeName);	 
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+//carry out login
+    public boolean authenticate(String id, String password) {
+
+        String sql = "SELECT * FROM customer WHERE id=? AND password=?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+            ps.setString(2, password);
+
+           try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+
+                }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+}
