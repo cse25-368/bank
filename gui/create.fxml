@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="515.0" prefWidth="612.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CreateAccountBoundary">
+   <children>
+      <Label fx:id="nameLabel" layoutX="75.0" layoutY="171.0" text="Name" />
+      <Label fx:id="idLabel" layoutX="85.0" layoutY="241.0" text="ID" />
+      <Label fx:id="numberLabel" layoutX="75.0" layoutY="275.0" text="Number" />
+      <Label fx:id="addressLabel" layoutX="72.0" layoutY="319.0" prefHeight="18.0" prefWidth="50.0" text="Address" />
+      <Label fx:id="passwordLabel" layoutX="79.0" layoutY="369.0" text="Password" />
+      <RadioButton fx:id="individual" layoutX="54.0" layoutY="55.0" mnemonicParsing="false" onAction="#userType" text="Individual" />
+      <RadioButton fx:id="organisation" layoutX="54.0" layoutY="89.0" mnemonicParsing="false" onAction="#userType" text="Organisation" />
+      <Label fx:id="surnameLabel" layoutX="75.0" layoutY="205.0" text="Surname" />
+      <Label fx:id="introText" layoutX="46.0" layoutY="26.0" text="Create an account for:" />
+      <Label fx:id="introText" layoutX="54.0" layoutY="123.0" text="Please input your details." />
+      <TextField fx:id="name" layoutX="145.0" layoutY="167.0" onAction="#newAccount" prefHeight="26.0" prefWidth="235.0" />
+      <TextField fx:id="surname" layoutX="146.0" layoutY="201.0" onAction="#newAccount" prefHeight="26.0" prefWidth="235.0" promptText="Leave blank if &quot;Organisation&quot; was selected" />
+      <TextField fx:id="id" layoutX="146.0" layoutY="237.0" onAction="#newAccount" prefHeight="26.0" prefWidth="235.0" />
+      <TextField fx:id="number" layoutX="147.0" layoutY="271.0" onAction="#newAccount" prefHeight="26.0" prefWidth="235.0" />
+      <TextField fx:id="password" layoutX="147.0" layoutY="365.0" onAction="#newAccount" prefHeight="26.0" prefWidth="235.0" />
+      <Label fx:id="introText" layoutX="412.0" layoutY="26.0" text="Choose type of account:" />
+      <RadioButton fx:id="cheque" layoutX="433.0" layoutY="55.0" mnemonicParsing="false" onAction="#accountType" text="Cheque" />
+      <RadioButton fx:id="investment" layoutX="433.0" layoutY="89.0" mnemonicParsing="false" onAction="#accountType" text="Investment" />
+      <RadioButton fx:id="savings" layoutX="434.0" layoutY="119.0" mnemonicParsing="false" onAction="#accountType" text="Savings" />
+      <TextField fx:id="address" layoutX="147.0" layoutY="306.0" onAction="#newAccount" prefHeight="38.0" prefWidth="235.0" />
+      <Label fx:id="error1" layoutX="186.0" layoutY="55.0" prefHeight="38.0" prefWidth="90.0" />
+      <Label fx:id="error2" layoutX="431.0" layoutY="151.0" prefHeight="38.0" prefWidth="90.0" />
+      <Label fx:id="extra" layoutX="75.0" layoutY="413.0" text="Additional Information:" />
+      <TextField fx:id="other" alignment="CENTER" layoutX="72.0" layoutY="442.0" onAction="#newAccount" prefHeight="48.0" prefWidth="285.0" promptText="Input employer name or organisation trade name" />
+   </children>
+</AnchorPane>

@@ -6,7 +6,7 @@ import java.sql.SQLException;
 public class CustomerDAO{
 
     //creating an account for individual
-    public boolean createAccount(String id, String type, String password, String name, String surname, String number, 
+    public boolean registerCustomer(String id, String type, String password, String name, String surname, String number, 
         String address, String employer){
 
 String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -32,7 +32,7 @@ ps.setString(8, employer);
     }
 
  //creating an account for organisation
-    public boolean createAccount(String id, String type, String password, String name, String number, 
+    public boolean registerCustomer(String id, String type, String password, String name, String number, 
         String address, String tradeName){
 
 String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?)";
