@@ -1,34 +1,39 @@
-package core;
+
+
+//import java.time.LocalDate;
 
 public class ChequeAccount extends Account {
 
-private Individual salary;
+private Individual employer;
 private Individual indId;
 private Organisation orgId;
 
-public ChequeAccount(String id){
+public ChequeAccount(Customer id){
     super(id);
 }
 
-public ChequeAccount (Individual salary, Customer id, String accountNo, double balance, String branchName){
+
+public ChequeAccount (Individual employer, Customer id, String accountNo, double balance, String branchName){
 super(id, accountNo, balance, branchName);
-this.indId=id;
-this.salary=salary;
+this.indId=(Individual)id;
+this.employer=employer;
 }
 
 public ChequeAccount (Customer id, String accountNo, double balance, String branchName){
 super(id, accountNo, balance, branchName);
-this.orgId=id;
+this.orgId=(Organisation)id;
 }
-
-public Individual getSalary(){
+/* 
+**maybe take to Employer??????????
+public void salaryDeposit(){
+LocalDate today=LocalDate.now();
 
  if(today.getDayOfMonth() == 28){
-setBalance(getBalance() + (double)getSalary());
-indId.addTransaction("Salary", getSalary());    
+setBalance(getBalance() + indId.getSalary());
+indId.addTransaction("Salary", indId.getSalary());    
     }
 }
-
+*/
 public boolean isIndividual() {
     return indId != null;
 }
@@ -64,13 +69,14 @@ System.out.println("ERROR: Insufficient funds!");
 }
 
 @Override
-public String toString(){
+public String toString(){String p="\nEmployer: "+ employer.getName();
 String s="Customer Information" + 
-"\nCustomer ID: "+getId()+
+"\nCustomer ID: "+getCustomer().getId()+
 "\n\nAccount Number: "+getAccountNo()+
  "\nBalance: "+getBalance()+
  "\nAccount Type: Cheque"+ 
  "\nBranch Name: "+getBranchName();
+ if(isIndividual()){s=s+p;}
 return s; 
 }
 

@@ -1,4 +1,4 @@
-package core;
+
 
 import java.time.LocalDate;
 
@@ -9,7 +9,8 @@ private double INTEREST_RATE=0.05;
 private static final double INITIAL_DEPOSIT=500;
 private double openingBalance;
 
-public InvestmentAccount(String id){
+
+public InvestmentAccount(Customer id){
     super(id);
 }
 
@@ -49,7 +50,7 @@ id.addTransaction("Interest", interest);
 public String toString(){
 String s="Customer Information" + 
 "\n\nAccount Number: "+getAccountNo()+
-"\nCustomer ID: "+getId()+
+"\nCustomer ID: "+getCustomer().getId()+
  "\nBalance: "+getBalance()+
  "\nAccount Type: Investment"+ 
  "\nBranch Name: "+getBranchName();

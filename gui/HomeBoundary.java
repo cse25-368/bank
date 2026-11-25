@@ -1,8 +1,5 @@
-package gui;
+import java.io.IOException;
 
-import java.lang.classfile.Label;
-
-import control.HomeController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
@@ -11,30 +8,35 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+
+
 public class HomeBoundary extends Application{
 
 HomeController home = new HomeController();
 
 
     @FXML
-    private Label chBalance, introText, saBalance, inBalance;
+    private Label chBalance, introText, saBalance, inBalance, historyLabel;
+
+    @FXML 
+    private Button nextScreen, previous;
 
     @FXML
-    private Pagination chHistory, inHistory, saHistory;
+    private Pagination history;
 
     @FXML
-    private MenuItem chequeBalance, chequeHistory, investmentBalance, investmentHistory, savingsBalance, savingsHistory;
+    private MenuItem chequeBalance, investmentBalance, savingsBalance;
     
     @FXML
     void viewChequeBalance(ActionEvent event) {
 home.cheqBalance();
 
-chBalance.setText("Balance: "+ home);
+     chBalance.setText("Balance: "+ home);
     }
 
     @FXML
-    void viewChequeHistory(ActionEvent event) {
- chHistory.setText("Transaction History for "+home.getId()+"\n"+home.cheqHistory());
+    void viewHistory(ActionEvent event) {
+ historyLabel.setText("Transaction History for "+home.getId()+"\n\n"+home.history());
     }
 
     @FXML
@@ -43,10 +45,6 @@ home.invBalance();
 inBalance.setText("Balance: "+home);
     }
 
-    @FXML
-    void viewInvestmentHistory(ActionEvent event) {
-inHistory.setText("Transaction History for "+home.getId()+"\n"+home.invHistory());
-    }
 
     @FXML
     void viewSavingsBalance(ActionEvent event) {
@@ -54,9 +52,18 @@ home.savBalance();
 saBalance.setText("Balance: "+home);
     }
 
+    
     @FXML
-    void viewSavingsHistory(ActionEvent event) {
-saHistory.setText("Transaction History for "+home.getId()+"\n"+home.savHistory());
+    void nextScreen(ActionEvent event)throws IOException { 
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("transaction.fxml")
+        );
+        Parent root = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        stage.getScene().setRoot(root);
+        stage.show();
     }
 
 public void start(Stage stage) throws Exception{

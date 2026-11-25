@@ -1,38 +1,54 @@
-import core.ChequeAccount;
-import core.InvestmentAccount;
-import core.SavingsAccount;
+
 
 public class CreateAccountController{
 
-private String userType;
-private String accType;
-private String accNo;
-private String name;
-private String surname;
-private String id;
-private CustomerDAO reg = new CustomerDAO();
-private AccountDAO acc = new AccountDAO();
+    private String userType;
+    private String accType;
+    private String accNo;
+    private CustomerDAO reg = new CustomerDAO();
+    private AccountDAO acc = new AccountDAO();
 
-public void register(String id, String name, String surname, String number, String address, String password, String other){
-this.name=name;
-this.surname=surname;
-this.id=id;
 
-Customer cus = new Customer(id, name, surname, number, address, password);
-reg.registerCustomer(id, userType, password, name, surname, number, address, other);
+    public void register(String id, String name, String surname, String number, String address, String password, String other){
+    
+       accNo= makeAccNo(name, surname, id);
 
-acc.createAccount(id, accType, "Gaborone", 0);
+             
+        reg.registerCustomer(id, userType, password, name, surname, number, address, other);
 
-if (accType.equals("Cheque")){
-new ChequeAccount(id,accNo,0,"Gaborone"); 
-}else if(accType.equals("Investment")){
-    new InvestmentAccount(id,accNo,0,"Gaborone");
-}else{
-    new SavingsAccount(id,accNo,0,"Gaborone");
-}
+        acc.createAccount(accNo, id, accType, "Gaborone", 0);
 
-}
-//Customer id, String accountNo, double balance, String branchName
+        
+if(userType.equals("Individual")){
+    Employer emp = new Employer(other, "08712345");
+  Individual in=new Individual(surname, name, id, number, address, password,emp);
+  if ("Cheque".equals(accType)){
+        new ChequeAccount(in, in, accNo,0,"Gaborone"); 
+        }//Individual employer, Customer id, String accountNo, double balance, String branchName
+        else if("Investment".equals(accType)){
+            new InvestmentAccount(in, accNo, 0, "Gaborone", 500);
+        }//Customer id, String accountNo, double balance, String branchName, double initialDeposit
+        else{
+            new SavingsAccount(in, accNo, 0, "Gaborone");
+        }//Customer id, String accountNo, double balance, String branchName
+    }
+else{
+    Organisation org =new Organisation(other, name, id, number, address, password);
+  if ("Cheque".equals(accType)){
+        new ChequeAccount(org, accNo,0,"Gaborone"); 
+        }//Individual employer, Customer id, String accountNo, double balance, String branchName
+        else if("Investment".equals(accType)){
+            new InvestmentAccount(org, accNo, 0, "Gaborone", 500);
+        }//Customer id, String accountNo, double balance, String branchName, double initialDeposit
+        else{
+            new SavingsAccount(org, accNo, 0, "Gaborone");
+        }
+    }
+
+
+    //Customer id, String accountNo, double balance, String branchName  
+    }
+
 
 public void forIndividual(){
 this.userType="Individual";
@@ -55,7 +71,7 @@ this.accType="Savings";
 }
 
 public String makeAccNo(String name, String surname, String id){
- String accNo = "" + name.charAt(0) + surname.charAt(0) + number.substring(number.length() - 4);
+ String accNo = "" + name.charAt(0) + surname.charAt(0) + id.substring(id.length() - 4);
  return accNo;
 }
 

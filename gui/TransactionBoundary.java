@@ -1,6 +1,7 @@
-package gui.boundary;
 
-import java.lang.classfile.Label;
+//package gui.boundary;
+
+import java.io.IOException;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -9,6 +10,7 @@ import javafx.stage.Stage;
  import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
 
 public class TransactionBoundary extends Application{
 
@@ -22,6 +24,19 @@ public class TransactionBoundary extends Application{
     
     @FXML
     private TextField withdrawAmount, depositAmount;
+
+ @FXML
+    void previousScreen(ActionEvent event)throws IOException { 
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("home.fxml")
+        );
+        Parent root = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        stage.getScene().setRoot(root);
+        stage.show();
+    }
 
     @FXML
     void cancelButtonDeposit(ActionEvent event) {
@@ -40,7 +55,7 @@ public class TransactionBoundary extends Application{
 
     @FXML
     void makeWithdrawal(ActionEvent event) {
-        trans.confirmWithdraw(Double.parseDouble(withdrawAmount.getText()));
+        trans.confirmWithdrawal(Double.parseDouble(withdrawAmount.getText()));
     }
 
 public void start(Stage stage) throws Exception{

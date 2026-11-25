@@ -1,9 +1,9 @@
-package core;
+
 
 public class Individual extends Customer{
-  
+   
     private String surname;
-    //private double salary;
+    private double salary;
 private Employer employer;
 
     public Individual(String surname, String name, String id, String number, String address, String password, Employer employer){
@@ -25,16 +25,16 @@ public Individual(String id, String password) {
 public void setSurname(String surname) {
         this.surname= surname;;
     }
-/* 
+
     public double getSalary() {
         return salary;
     }
 
     
-    public void setSalary(double salary) {
-        this.salary = salary;
+    public void setSalary(Employer salary) {
+        this.salary = employer.getSalary();
     }
-*/
+
     public Employer getEmployer() {
         return employer;
     }
@@ -47,11 +47,11 @@ public void setSurname(String surname) {
 public String toString(){
 String s="Customer Information" + 
 "\n\nName: "+getName()+
-"\nSurname: "+surname()+
+"\nSurname: "+surname+
 "\nID: "+getId()+
 "\nAddress: "+getAddress()+
-"\nPhone Number: "+getNumber();
-//"\nSalary: "+salary;
+"\nPhone Number: "+getNumber()+
+"\nEmployer: "+employer.getName() + "Salary: "+salary;
 return s;
 }
 

@@ -1,29 +1,29 @@
-package core;
 
-abstract class Account{
 
-private Customer id;
+public abstract class Account{
+
+private Customer customer;
 private String accountNo;
 private double balance;
 private String branchName;
 
-public Account(String id){
-    this.id =id;
+public Account(Customer customer){
+    this.customer = customer;
 }
 
-public Account(Customer id, String accountNo, double balance, String branchName){
- this.id=id;
-this.accountNo=accountNo;
-this.balance=balance;
-this.branchName=branchName;
+public Account(Customer customer, String accountNo, double balance, String branchName){
+    this.customer = customer;
+    this.accountNo = accountNo;
+    this.balance = balance;
+    this.branchName = branchName;
 }
 
-public Customer getId(){
-return id;
+public Customer getCustomer(){
+return customer;
 }
 
-public void setId(Customer id){
-this.id=id;
+public void setCustomer(Customer customer){
+this.customer = customer;
 }
 
 public String getAccountNo(){
@@ -50,7 +50,7 @@ public void setBalance(double deposit){
 
 this.balance+= deposit;
 
-id.addTransaction("Deposit", deposit);
+customer.addTransaction("Deposit", deposit);
 }
 
 
@@ -62,7 +62,7 @@ this.balance+= deposit;
 else{
 System.out.println("ERROR: Invalid transaction amount!");
 }
-id.addTransaction("Deposit", deposit);
+customer.addTransaction("Deposit", deposit);
 }
 
 public String toString(){

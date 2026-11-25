@@ -1,21 +1,16 @@
-package boundary;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.Parent;
+import javafx.scene.*;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.io.IOException;
-import java.lang.classfile.Label;
-
-import javafx.scene.Node;
 
 public class LoginBoundary extends Application{
 
-   private LoginControl auth =  new LoginControl();
+   private LoginController auth =  new LoginController();
     private String userID;
 
 public LoginBoundary(){}

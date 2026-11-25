@@ -1,55 +1,39 @@
-package control;
-
-/*import gui.LoginBoundary;
-import core.*;*/
 
 public class HomeController{
 
-    Customer cus = new Customer(); 
+    AccountDAO acc = new AccountDAO();
+   Customer cus; //= new Individual(); 
 LoginBoundary lo = new LoginBoundary();
+Account account;
 private String id;
 
 public HomeController(){
 this.id = lo.getUser();
-cus=this.id;
+this.account.getCustomer().getId().equals(id); 
 }
 
 public String getId(){return id;}
 
-public double cheqBalance(){
-    ChequeAccount cheq = cus;
-    cheq.getBalance();
-return cheq;
+public double cheqBalance() {
+    
+    double balance = acc.getBalance(cus.getId(), "cheque");
+    return balance;
 }
 
-public String cheqHistory(){
-    ChequeAccount cheq = cus;
-    cheq.printHistory();
-    return cheq;
-}
+public String history(){
+    //ChequeAccount cheq = cus;
+ //   
+ return cus.printHistory();
+     }
 
 public double invBalance(){
-    InvestmentAccount inv = cus;
-    inv.getBalance();
-return inv;
+ double balance = acc.getBalance(cus.getId(), "investment");
+    return balance;
 }
 
-public String invHistory(){
-    InvestmentAccount inv = cus;
-    inv.printHistory();
-    return inv;
-}
 
 public double savBalance(){
-    SavingsAccount sav = cus;
-    sav.getBalance();
-return sav;
+  double balance = acc.getBalance(cus.getId(), "savings");
+    return balance;
 }
-
-public String savHistory(){
-    SavingsAccount sav = cus;
-    sav.printHistory();
-    return sav;
-}
-
 }

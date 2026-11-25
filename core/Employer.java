@@ -1,4 +1,4 @@
-package core;
+
 
 public class Employer {
     
@@ -27,11 +27,11 @@ public class Employer {
         this.contact = contact;
     }
 
-     public String getSalary() {
+     public double getSalary() {
         return salary;
     }
 
-    public void setSalary(String salary) {
+    public void setSalary(double salary) {
         this.salary = salary;
     }
 

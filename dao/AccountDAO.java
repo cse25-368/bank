@@ -1,3 +1,7 @@
+  
+  
+  import java.sql.*;
+  
   public class AccountDAO{
 
 public boolean createAccount(String accNo, String id, String type, String branchName, double balance){
@@ -10,8 +14,8 @@ String sql = "INSERT INTO account (accno, customerid, acctype, branchname, balan
             ps.setString(1,accNo );
             ps.setString(2, id);
 	    ps.setString(3, type);
-            ps.setString(4, branchname);
-            ps.setString(5, balance);
+            ps.setString(4, branchName);
+            ps.setDouble(5, balance);
             
             return ps.executeUpdate() > 0;
 
@@ -21,4 +25,26 @@ String sql = "INSERT INTO account (accno, customerid, acctype, branchname, balan
 
         return false;
     }
+
+public double getBalance(String accNo, String type) {
+    String sql = "SELECT balance FROM account WHERE accno = ? AND acctype = ?";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, accNo);
+        ps.setString(2, type);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            return rs.getDouble("balance");
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return 0.0;
+}
+  
 }

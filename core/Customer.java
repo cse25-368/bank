@@ -1,17 +1,14 @@
-//package core;
+
 
 import java.util.ArrayList;
-//import core.TransactionHistory;
 
-abstract class Customer {
+ public abstract class Customer {
     private String name;
     private String id;
     private String number;
     private String address;
     private String password;
-    //private String user;
-private ArrayList<Customer> history = new ArrayList<>();
-//private Account accNo;
+private ArrayList<TransactionHistory> history = new ArrayList<>();
 
     public Customer(String name, String id, String number, String address, String password){
 this.name=name;
@@ -27,15 +24,18 @@ public Customer(String id, String password){
 }
 
 public void addTransaction(String transaction, double amount){
-   history.add((Customer)new TransactionHistory(transaction, amount));
+    TransactionHistory trans = new TransactionHistory(transaction, amount);
+   history.add(trans);
 
 
 }
 
-public void printHistory(){
-for (int i=1; i<history.size(); i++){
-System.out.print(i);
+public String printHistory(){
+String hist = "";
+for (int i=0; i<history.size(); i++){
+hist += (i+1)+". "+history.get(i)+"\n";
 }
+return hist;
 }
 
 /*

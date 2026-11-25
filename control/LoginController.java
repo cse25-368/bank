@@ -1,6 +1,5 @@
-package control;
 
-public class LoginControl {
+public class LoginController {
 
  private CustomerDAO check =  new CustomerDAO();
 
@@ -17,7 +16,7 @@ public class LoginControl {
     }
 
    /* //individual 
-    public String registerAcc(String surname, String name, String id, String number,
+    public String registerCustomer(String surname, String name, String id, String number,
          String address, String password, double salary){
 
             boolean valid = check.createAccount(surname, name, id, number, address, password, Double.parseDouble(salary));

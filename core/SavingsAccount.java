@@ -1,4 +1,4 @@
-package core;
+
 
 import java.time.LocalDate;
 
@@ -7,9 +7,10 @@ public class SavingsAccount extends Account implements InterestPayable{
 private static final double INTEREST_RATE=0.0005;
 private Customer id;
 
-public SavingsAccount(String id){
+public SavingsAccount(Customer id){
     super(id);
 }
+
 
 public SavingsAccount(Customer id, String accountNo, double balance, String branchName){
 
@@ -32,7 +33,7 @@ id.addTransaction("Interest", interest);
 public String toString(){
 String s="Customer Information" + 
 "\n\nAccount Number: "+getAccountNo()+
-"\nCustomer ID: "+getId()+
+"\nCustomer ID: "+getCustomer().getId()+
  "\nBalance: "+getBalance()+
  "\nAccount Type: Savings"+ 
  "\nBranch Name: "+getBranchName();
