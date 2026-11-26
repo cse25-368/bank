@@ -1,30 +1,17 @@
 
-
 public class Organisation extends Customer {
-    
+
     private String tradingName;
-    //private String email;
-       
-     public Organisation(String tradingName, String name, String id, String number, String address, String password/* , String email*/) {
-super(name, id, number, address, password);
-this.tradingName=tradingName;
-//this.email=email;
 
-}
-
-public Organisation(String id, String password) {
-    super(id, password);
-}
-
-/*
-    public String getEmail() {
-        return email;
+    public Organisation(String tradingName, String name, String id, String number, String address, String password) {
+        super(name, id, number, address, password);
+        this.tradingName = tradingName;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public Organisation(String id, String password) {
+        super(id, password);
     }
-*/
+
     public String getTradingName() {
         return tradingName;
     }
@@ -33,16 +20,16 @@ public Organisation(String id, String password) {
         this.tradingName = tradingName;
     }
 
-@Override 
-public String toString(){
-String s="Customer Information" + 
-"\n\nName: "+getName()+
-"\nTradingName: "+tradingName +
-"\nID: "+getId()+
-"\nAddress: "+getAddress()+
-"\nPhone Number: "+getNumber();
-//"\nEmail: "+email;
-return s;
-}
+    @Override
+    public String toString() {
+        String s = "Customer Information" +
+                "\n\nName: " + getName() +
+                "\nTradingName: " + tradingName +
+                "\nID: " + getId() +
+                "\nAddress: " + getAddress() +
+                "\nPhone Number: " + getNumber();
+
+        return s;
+    }
 
 }

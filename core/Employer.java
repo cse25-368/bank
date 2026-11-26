@@ -1,7 +1,5 @@
-
-
 public class Employer {
-    
+
     private String name;
     private String contact;
     private double salary;
@@ -27,7 +25,7 @@ public class Employer {
         this.contact = contact;
     }
 
-     public double getSalary() {
+    public double getSalary() {
         return salary;
     }
 
@@ -36,10 +34,10 @@ public class Employer {
     }
 
     public String toString() {
-        String s="Employer Information"+
-        "\n\nName: " + name +
-        "\nGross Salary: "+ salary+
-        "\nContact: " + contact;
+        String s = "Employer Information" +
+                "\n\nName: " + name +
+                "\nGross Salary: " + salary +
+                "\nContact: " + contact;
         return s;
     }
 }

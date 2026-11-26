@@ -1,48 +1,46 @@
 
-
 import java.util.ArrayList;
 
- public abstract class Customer {
+public abstract class Customer {
     private String name;
     private String id;
     private String number;
     private String address;
     private String password;
-private ArrayList<TransactionHistory> history = new ArrayList<>();
+    private ArrayList<TransactionHistory> history = new ArrayList<>();
 
-    public Customer(String name, String id, String number, String address, String password){
-this.name=name;
-this.id=id;
-this.number=number;
-this.address=address;
-this.password=password;
+    public Customer(String name, String id, String number, String address, String password) {
+        this.name = name;
+        this.id = id;
+        this.number = number;
+        this.address = address;
+        this.password = password;
     }
 
-public Customer(String id, String password){
-    this.id=id;
-    this.password=password;
-}
-
-public void addTransaction(String transaction, double amount){
-    TransactionHistory trans = new TransactionHistory(transaction, amount);
-   history.add(trans);
-
-
-}
-
-public String printHistory(){
-String hist = "";
-for (int i=0; i<history.size(); i++){
-hist += (i+1)+". "+history.get(i)+"\n";
-}
-return hist;
-}
-
-/*
-public Account getAccountNo() {
-        return accountNo;
+    public Customer(String id, String password) {
+        this.id = id;
+        this.password = password;
     }
-*/
+
+    public void addTransaction(String transaction, double amount) {
+        TransactionHistory trans = new TransactionHistory(transaction, amount);
+        history.add(trans);
+
+    }
+
+    public String printHistory() {
+        String hist = "";
+        for (int i = 0; i < history.size(); i++) {
+            hist += (i + 1) + ". " + history.get(i) + "\n";
+        }
+        return hist;
+    }
+
+    /*
+     * public Account getAccountNo() {
+     * return accountNo;
+     * }
+     */
 
     public String getName() {
         return name;
@@ -52,7 +50,6 @@ public Account getAccountNo() {
         this.name = name;
     }
 
-
     public String getId() {
         return id;
     }
@@ -60,7 +57,7 @@ public Account getAccountNo() {
     public void setId(String id) {
         this.id = id;
     }
-    
+
     public String getNumber() {
         return number;
     }
@@ -68,7 +65,7 @@ public Account getAccountNo() {
     public void setNumber(String number) {
         this.number = number;
     }
-    
+
     public String getAddress() {
         return address;
     }
@@ -85,12 +82,12 @@ public Account getAccountNo() {
         this.password = password;
     }
 
-    public String toString(){
-        String s="Customer Information"+"\n\nName: " + name +
-          "\nID: " + id +
-          "\nNumber: " + number + 
-          "\nAddress: " + address+
-          "\nCustomer History: " + history;
-  return s;
+    public String toString() {
+        String s = "Customer Information" + "\n\nName: " + name +
+                "\nID: " + id +
+                "\nNumber: " + number +
+                "\nAddress: " + address +
+                "\nCustomer History: " + history;
+        return s;
     }
 }

@@ -1,7 +1,5 @@
+public interface InterestPayable {
 
-
-public interface InterestPayable{
-
-public abstract void calculateInterest();
+ void calculateInterest();
 
 }

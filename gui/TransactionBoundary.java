@@ -1,35 +1,30 @@
 
-//package gui.boundary;
-
 import java.io.IOException;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
 import javafx.stage.Stage;
- import javafx.event.ActionEvent;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+public class TransactionBoundary extends Application {
 
-public class TransactionBoundary extends Application{
-
-    TransactionController trans = new TransactionController();
+    TransactionController transaction = new TransactionController();
 
     @FXML
     private Button cancelButton, cancelButton1, confirmButton, confirmButton1;
-   
-    @FXML 
+
+    @FXML
     private Label amountLabel;
-    
+
     @FXML
     private TextField withdrawAmount, depositAmount;
 
- @FXML
-    void previousScreen(ActionEvent event)throws IOException { 
+    @FXML
+    void previousScreen(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("home.fxml")
-        );
+                getClass().getResource("home.fxml"));
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -38,49 +33,50 @@ public class TransactionBoundary extends Application{
         stage.show();
     }
 
+// clear keyed in input
     @FXML
     void cancelButtonDeposit(ActionEvent event) {
- depositAmount.clear();
+        depositAmount.clear();
     }
 
     @FXML
     void cancelButtonWithdraw(ActionEvent event) {
- withdrawAmount.clear();
+        withdrawAmount.clear();
     }
 
+// processes input taken 
     @FXML
-    void makeDeposit(ActionEvent event) {   
-        trans.confirmDeposit(Double.parseDouble(depositAmount.getText()));
+    void makeDeposit(ActionEvent event) {
+        transaction.confirmDeposit(Double.parseDouble(depositAmount.getText()));
     }
 
     @FXML
     void makeWithdrawal(ActionEvent event) {
-        trans.confirmWithdrawal(Double.parseDouble(withdrawAmount.getText()));
+        transaction.confirmWithdrawal(Double.parseDouble(withdrawAmount.getText()));
     }
 
-public void start(Stage stage) throws Exception{
+    public void start(Stage stage) throws Exception {
 
-//load FXML file
+        // load FXML file
 
-Parent parent = FXMLLoader.load(getClass().getResource("transaction.fxml"));
+        Parent parent = FXMLLoader.load(getClass().getResource("transaction.fxml"));
 
-//build scene graph
+        // build scene graph
 
-Scene scene = new Scene(parent);
+        Scene scene = new Scene(parent);
 
-//display window under scene graph
+        // display window under scene graph
 
-stage.setTitle("Transaction Page");
-stage.setScene(scene);
-stage.show();
+        stage.setTitle("Transaction Page");
+        stage.setScene(scene);
+        stage.show();
 
+    }
 
-}
+   /*  public static void main(String[] args) {
 
-public static void main(String[] args){  
-
-//launch application method inherited from Application
-launch(args);
-}
+        // launch application method inherited from Application
+        launch(args);
+    }*/
 
 }

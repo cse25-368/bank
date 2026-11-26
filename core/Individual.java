@@ -1,36 +1,35 @@
+public class Individual extends Customer {
 
-
-public class Individual extends Customer{
-   
     private String surname;
     private double salary;
-private Employer employer;
+    private Employer employer;
 
-    public Individual(String surname, String name, String id, String number, String address, String password, Employer employer){
-super(name, id, number, address, password);
+    public Individual(String surname, String name, String id, String number, String address, String password,
+            Employer employer) {
+        super(name, id, number, address, password);
 
- this.surname = surname;
-//this.salary=salary;
+        this.surname = surname;
+        // this.salary=salary;
         this.employer = employer;
-}
+    }
 
-public Individual(String id, String password) {
-    super(id, password);
-}
+    public Individual(String id, String password) {
+        super(id, password);
+    }
 
-      public String getSurname() {
+    public String getSurname() {
         return surname;
     }
 
-public void setSurname(String surname) {
-        this.surname= surname;;
+    public void setSurname(String surname) {
+        this.surname = surname;
+        ;
     }
 
     public double getSalary() {
         return salary;
     }
 
-    
     public void setSalary(Employer salary) {
         this.salary = employer.getSalary();
     }
@@ -43,16 +42,16 @@ public void setSurname(String surname) {
         this.employer = employer;
     }
 
-@Override 
-public String toString(){
-String s="Customer Information" + 
-"\n\nName: "+getName()+
-"\nSurname: "+surname+
-"\nID: "+getId()+
-"\nAddress: "+getAddress()+
-"\nPhone Number: "+getNumber()+
-"\nEmployer: "+employer.getName() + "Salary: "+salary;
-return s;
-}
+    @Override
+    public String toString() {
+        String s = "Customer Information" +
+                "\n\nName: " + getName() +
+                "\nSurname: " + surname +
+                "\nID: " + getId() +
+                "\nAddress: " + getAddress() +
+                "\nPhone Number: " + getNumber() +
+                "\nEmployer: " + employer.getName() + "Salary: " + salary;
+        return s;
+    }
 
 }

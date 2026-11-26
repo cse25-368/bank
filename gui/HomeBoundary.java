@@ -1,5 +1,4 @@
 import java.io.IOException;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
@@ -8,17 +7,14 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+public class HomeBoundary extends Application {
 
-
-public class HomeBoundary extends Application{
-
-HomeController home = new HomeController();
-
+    HomeController home = new HomeController();
 
     @FXML
     private Label chBalance, introText, saBalance, inBalance, historyLabel;
 
-    @FXML 
+    @FXML
     private Button nextScreen, previous;
 
     @FXML
@@ -26,38 +22,40 @@ HomeController home = new HomeController();
 
     @FXML
     private MenuItem chequeBalance, investmentBalance, savingsBalance;
-    
+
+    // display of balance of account type cheque
     @FXML
     void viewChequeBalance(ActionEvent event) {
-home.cheqBalance();
+        home.cheqBalance();
 
-     chBalance.setText("Balance: "+ home);
+        chBalance.setText("Balance: " + home);
     }
 
-    @FXML
-    void viewHistory(ActionEvent event) {
- historyLabel.setText("Transaction History for "+home.getId()+"\n\n"+home.history());
-    }
-
+    // display of balance of account type investment
     @FXML
     void viewInvestmentBalance(ActionEvent event) {
-home.invBalance();
-inBalance.setText("Balance: "+home);
+        home.invBalance();
+        inBalance.setText("Balance: " + home);
     }
 
-
+    // display of balance of account type savings
     @FXML
     void viewSavingsBalance(ActionEvent event) {
-home.savBalance();
-saBalance.setText("Balance: "+home);
+        home.savBalance();
+        saBalance.setText("Balance: " + home);
     }
 
-    
+    // display of transaction history for all account types
     @FXML
-    void nextScreen(ActionEvent event)throws IOException { 
+    void viewHistory(ActionEvent event) {
+        historyLabel.setText("Transaction History for " + home.getId() + "\n\n" + home.history());
+    }
+
+    // load scene to deposit/withdraw
+    @FXML
+    void nextScreen(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("transaction.fxml")
-        );
+                getClass().getResource("transaction.fxml"));
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -66,29 +64,28 @@ saBalance.setText("Balance: "+home);
         stage.show();
     }
 
-public void start(Stage stage) throws Exception{
+    public void start(Stage stage) throws Exception {
 
-//load FXML file
+        // load FXML file
 
-Parent parent = FXMLLoader.load(getClass().getResource("home.fxml"));
+        Parent parent = FXMLLoader.load(getClass().getResource("home.fxml"));
 
-//build scene graph
+        // build scene graph
 
-Scene scene = new Scene(parent);
+        Scene scene = new Scene(parent);
 
-//display window under scene graph
+        // display window under scene graph
 
-stage.setTitle("Astral Finance");
-stage.setScene(scene);
-stage.show();
+        stage.setTitle("Astral Finance");
+        stage.setScene(scene);
+        stage.show();
 
+    }
 
-}
+    public static void main(String[] args) {
 
-public static void main(String[] args){  
-
-//launch application method inherited from Application
-launch(args);
-}
+        // launch application method inherited from Application
+        launch(args);
+    }
 
 }

@@ -8,34 +8,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.io.IOException;
 
-public class LoginBoundary extends Application{
-
-   private LoginController auth =  new LoginController();
+public class LoginBoundary extends Application {
+    
+    private LoginController auth = new LoginController();
     private String userID;
-
-public LoginBoundary(){}
-
-public void start(Stage stage) throws Exception{
-
-//load FXML file
-
-Parent parent = FXMLLoader.load(getClass().getResource("login.fxml"));
-
-//build scene graph
-
-Scene scene = new Scene(parent);
-
-//display window under scene graph
-
-stage.setTitle("Astral Finance Home");
-stage.setScene(scene);
-stage.show();
-}
-
-public static void main(String[] args) {
-    launch(args);
-}
-
+    
     @FXML
     private Label introText, errorMessage, password, userName;
 
@@ -48,11 +25,11 @@ public static void main(String[] args) {
     @FXML
     private TextField userNameEntered;
 
-  @FXML
-    void createNewAccount(ActionEvent event) throws IOException { 
+ // load scene to registration form    
+    @FXML
+    void createNewAccount(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("create.fxml")
-        );
+                getClass().getResource("create.fxml"));
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -61,35 +38,56 @@ public static void main(String[] args) {
         stage.show();
     }
 
+// clear keyed in text
     @FXML
     void cancelButtonListener(ActionEvent event) {
         userNameEntered.clear();
         passwordEntered.clear();
     }
 
- @FXML
+// confirm authentication of customer to load homepage
+    @FXML
     void loginButtonListener(ActionEvent event) throws IOException {
 
-         boolean valid = auth.login(userNameEntered.getText(), passwordEntered.getText());
+        boolean valid = auth.login(userNameEntered.getText(), passwordEntered.getText());
 
-    if(valid) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("home.fxml"));
-    Parent root = loader.load();
+        if (valid) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("home.fxml"));
+            Parent root = loader.load();
 
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.getScene().setRoot(root);
-    stage.show();
-    } 
-else{
-errorMessage.setText("Invalid Credentials");
-       
-    } 
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(root);
+            stage.show();
+        } else {
+            errorMessage.setText("Invalid Credentials");
+
+        }
+    }
+// retrieves customer ID belonging to logged in user
+    public String getUser() {
+        userID = userNameEntered.getText();
+        return userID;
+    }
+
+        public void start(Stage stage) throws Exception {
+
+        // load FXML file
+
+        Parent parent = FXMLLoader.load(getClass().getResource("login.fxml"));
+
+        // build scene graph
+
+        Scene scene = new Scene(parent);
+
+        // display window under scene graph
+
+        stage.setTitle("Astral Finance Home");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
 }
-
-public String getUser(){
-    userID =userNameEntered.getText();
-    return userID;
-}
-
-}
-    

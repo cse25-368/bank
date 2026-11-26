@@ -1,77 +1,72 @@
+public abstract class Account {
 
+    private Customer customer;
+    private String accountNo;
+    private double balance;
+    private String branchName;
 
-public abstract class Account{
+    public Account(Customer customer) {
+        this.customer = customer;
+    }
 
-private Customer customer;
-private String accountNo;
-private double balance;
-private String branchName;
+    public Account(Customer customer, String accountNo, double balance, String branchName) {
+        this.customer = customer;
+        this.accountNo = accountNo;
+        this.balance = balance;
+        this.branchName = branchName;
+    }
 
-public Account(Customer customer){
-    this.customer = customer;
-}
+    public Customer getCustomer() {
+        return customer;
+    }
 
-public Account(Customer customer, String accountNo, double balance, String branchName){
-    this.customer = customer;
-    this.accountNo = accountNo;
-    this.balance = balance;
-    this.branchName = branchName;
-}
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
-public Customer getCustomer(){
-return customer;
-}
+    public String getAccountNo() {
+        return accountNo;
+    }
 
-public void setCustomer(Customer customer){
-this.customer = customer;
-}
+    public void setAccountNo(String accountNo) {
+        this.accountNo = accountNo;
+    }
 
-public String getAccountNo(){
-return accountNo;
-}
+    public String getBranchName() {
+        return branchName;
+    }
 
-public void setAccountNo(String accountNo){
-this.accountNo=accountNo;
-}
+    public void setBranchName(String branchName) {
+        this.branchName = branchName;
+    }
 
-public String getBranchName(){
-return branchName;
-}
+    public double getBalance() {
+        return balance;
+    }
 
-public void setBranchName(String branchName){
-this.branchName=branchName;
-}
+    public void setBalance(double deposit) {
 
-public double getBalance(){
-return balance;
-}
+        this.balance += deposit;
 
-public void setBalance(double deposit){
+        customer.addTransaction("Deposit", deposit);
+    }
 
-this.balance+= deposit;
+    public void deposit(double deposit) {
 
-customer.addTransaction("Deposit", deposit);
-}
+        if (deposit > 0 && deposit != 0) {
+            this.balance += deposit;
+        } else {
+            System.out.println("ERROR: Invalid transaction amount!");
+        }
+        customer.addTransaction("Deposit", deposit);
+    }
 
+    public String toString() {
 
-public void deposit(double deposit){
-
-if (deposit > 0 && deposit!=0){
-this.balance+= deposit;
-}
-else{
-System.out.println("ERROR: Invalid transaction amount!");
-}
-customer.addTransaction("Deposit", deposit);
-}
-
-public String toString(){
-
-String s="Customer Information" +
-"\n\nBranch Name: "+branchName+ 
-"\nAccount Number: "+accountNo;
-return s; 
-}
-
+        String s = "Customer Information" +
+                "\n\nBranch Name: " + branchName +
+                "\nAccount Number: " + accountNo;
+        return s;
+    }
 
 }
