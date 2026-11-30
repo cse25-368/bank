@@ -12,6 +12,8 @@ public class CreateAccountBoundary {
     CreateAccountController create = new CreateAccountController();
 
     @FXML
+    private ToggleGroup accountType, customerType;
+    @FXML
     private TextField address, id, name, number, password, surname, other;
 
     @FXML
@@ -27,17 +29,19 @@ public class CreateAccountBoundary {
     // determining account type
     @FXML
     void accountType(ActionEvent event) {
-        if (cheque.isSelected()) {
-            create.forCheque();
+       String acts=""; 
+       if (cheque.isSelected()) {
+            acts="Cheque";
         } else if (investment.isSelected()) {
-            create.forInvestment();
+            acts="Investment";
         } else if (savings.isSelected()) {
-            create.forSavings();
+            acts="Savings";
         } else {
             error2.setText("Please select an option!");
         }
+        create.userTypeKinda(acts);
     }
-
+    
     // create new account for a customer
     @FXML
     void newAccount(ActionEvent event) {
@@ -46,6 +50,7 @@ public class CreateAccountBoundary {
     }
 
     // determining customer type 
+  /*      @FXML
     void userType(ActionEvent event) {
         if (individual.isSelected()) {
             create.forIndividual();
@@ -55,6 +60,19 @@ public class CreateAccountBoundary {
             error1.setText("Please select an option!");
         }
 
+    }*/
+
+       @FXML
+    void userType(ActionEvent event) {
+        String act="";
+        if (individual.isSelected()) {
+            act="Individual";
+        } else if (organisation.isSelected()) {
+           act="Organisation";
+        } else {
+            error1.setText("Please select an option!");
+        }
+create.userTypeKind(act);
     }
 
     // load previous scene 

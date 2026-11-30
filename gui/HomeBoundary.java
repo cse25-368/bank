@@ -10,6 +10,7 @@ import javafx.scene.control.*;
 public class HomeBoundary extends Application {
 
     HomeController home = new HomeController();
+  
 
     @FXML
     private Label chBalance, introText, saBalance, inBalance, historyLabel;

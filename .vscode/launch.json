@@ -6,7 +6,7 @@
             "name": "Run JavaFX",
             "request": "launch",
             "mainClass": "LoginBoundary",
-            "vmArgs": "--module-path \"C:\\Program Files\\Java\\javafx-sdk-25.0.5.1\\lib\" --add-modules javafx.controls,javafx.fxml"
+           "vmArgs": "--module-path \"C:\\Program Files\\Java\\javafx-sdk-25.0.5.1\\lib\" --add-modules javafx.controls,javafx.fxml -Djava.library.path=\"C:\\Program Files\\Java\\sqljdbc_13.6\\enu\\auth\\x64\""
         }
     ]
 }

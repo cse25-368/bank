@@ -11,8 +11,10 @@ import java.io.IOException;
 public class LoginBoundary extends Application {
     
     private LoginController auth = new LoginController();
-    private String userID;
-    
+   private String userID;
+    /*private HomeController auths = new HomeController();
+    private TransactionController trap = new TransactionController();
+    */
     @FXML
     private Label introText, errorMessage, password, userName;
 
@@ -41,16 +43,20 @@ public class LoginBoundary extends Application {
 // clear keyed in text
     @FXML
     void cancelButtonListener(ActionEvent event) {
+      if (!userNameEntered.getText().isBlank() || !passwordEntered.getText().isBlank()){
         userNameEntered.clear();
         passwordEntered.clear();
+      }
+          
     }
 
 // confirm authentication of customer to load homepage
     @FXML
     void loginButtonListener(ActionEvent event) throws IOException {
-
+       /* auths.getUser(userNameEntered.getText());
+        trap.getUser(userNameEntered.getText());*/ 
         boolean valid = auth.login(userNameEntered.getText(), passwordEntered.getText());
-
+setUser(userNameEntered.getText());
         if (valid) {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("home.fxml"));
             Parent root = loader.load();
@@ -63,10 +69,15 @@ public class LoginBoundary extends Application {
 
         }
     }
+    
 // retrieves customer ID belonging to logged in user
     public String getUser() {
-        userID = userNameEntered.getText();
+        
         return userID;
+    }
+    public void setUser(String name) {
+        this.userID = name;
+       
     }
 
         public void start(Stage stage) throws Exception {

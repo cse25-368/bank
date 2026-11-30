@@ -6,11 +6,11 @@ import java.sql.SQLException;
 
 public class CustomerDAO {
 
-    //  registering individual customer type
+    // registering individual customer type
     public boolean registerCustomer(String id, String type, String password, String name, String surname, String number,
             String address, String employer) {
 
-        String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO customer (id, customertype, password, firstname, lastname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -23,6 +23,7 @@ public class CustomerDAO {
             ps.setString(6, number);
             ps.setString(7, address);
             ps.setString(8, employer);
+
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -30,13 +31,13 @@ public class CustomerDAO {
         }
 
         return false;
-    }
+    }     
 
     // registering organisation customer type
     public boolean registerCustomer(String id, String type, String password, String name, String number,
             String address, String tradeName) {
 
-        String sql = "INSERT INTO customer (id, type, password, name, surname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO customer (id, customertype, password, firstname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -63,8 +64,8 @@ public class CustomerDAO {
 
         String sql = "SELECT * FROM customer WHERE id=? AND password=?";
 
-        try (Connection con = DBConnection.getConnection();
-                PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, id);
             ps.setString(2, password);
