@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
@@ -25,9 +26,9 @@
    <children>
       <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Cheque" GridPane.columnIndex="1" GridPane.rowIndex="1">
         <items>
-          <MenuItem fx:id="chequeBalance" mnemonicParsing="false" onAction="#viewChequeBalance" text="View Balance">
+          <MenuItem fx:id="chequeBalance" mnemonicParsing="false" onAction="#viewChequeBalance" text=" ">
                <graphic>
-                  <Label fx:id="chBalance" text="Label" />
+                  <Label fx:id="chBalance" text="Balance:" />
                </graphic></MenuItem>
         </items>
          <GridPane.margin>
@@ -36,9 +37,9 @@
       </MenuButton>
       <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Savings" GridPane.columnIndex="1" GridPane.rowIndex="3">
         <items>
-          <MenuItem fx:id="savingsBalance" mnemonicParsing="false" onAction="#viewSavingsBalance" text="View Balance ">
+          <MenuItem fx:id="savingsBalance" mnemonicParsing="false" onAction="#viewSavingsBalance" text=" ">
                <graphic>
-                  <Label fx:id="saBalance" text="Label" />
+                  <Label fx:id="saBalance" text="Balance:" />
                </graphic></MenuItem>
         </items>
          <GridPane.margin>
@@ -47,9 +48,9 @@
       </MenuButton>
       <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Investment" GridPane.columnIndex="1" GridPane.rowIndex="2">
         <items>
-          <MenuItem fx:id="investmentBalance" mnemonicParsing="false" onAction="#viewInvestmentBalance" text="View Balance ">
+          <MenuItem fx:id="investmentBalance" mnemonicParsing="false" onAction="#viewInvestmentBalance" text=" ">
                <graphic>
-                  <Label fx:id="inBalance" text="Label" />
+                  <Label fx:id="inBalance" text="Balance:" />
                </graphic></MenuItem>
         </items>
          <GridPane.margin>
@@ -61,7 +62,7 @@
             <Font name="Arial Nova Light" size="18.0" />
          </font>
       </Label>
-      <Button fx:id="history" mnemonicParsing="false" onAction="#viewHistory" prefHeight="26.0" prefWidth="139.0" text="Account History" GridPane.rowIndex="1">
+      <Button fx:id="historyBtn" mnemonicParsing="false" onAction="#viewHistory" prefHeight="26.0" prefWidth="139.0" text="Account History" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" />
          </GridPane.margin>
@@ -71,10 +72,7 @@
             <Insets left="15.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="previous" layoutX="425.0" layoutY="248.0" mnemonicParsing="false" onAction="#previousScreen" prefHeight="26.0" prefWidth="140.0" text="Back" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets left="15.0" />
-         </GridPane.margin>
-      </Button>
+    
+      <TextArea fx:id="history" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" GridPane.rowSpan="2" />
    </children>
 </GridPane>

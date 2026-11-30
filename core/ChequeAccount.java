@@ -19,17 +19,6 @@ public class ChequeAccount extends Account {
         this.orgId = (Organisation) id;
     }
 
-    /*
-     ** maybe take to Employer??????????
-     * public void salaryDeposit(){
-     * LocalDate today=LocalDate.now();
-     * 
-     * if(today.getDayOfMonth() == 28){
-     * setBalance(getBalance() + indId.getSalary());
-     * indId.addTransaction("Salary", indId.getSalary());
-     * }
-     * }
-     */
     public boolean isIndividual() {
         return indId != null;
     }
@@ -67,12 +56,14 @@ public class ChequeAccount extends Account {
     @Override
     public String toString() {
         String p = "\nEmployer: " + employer.getName();
+
         String s = "Customer Information" +
                 "\nCustomer ID: " + getCustomer().getId() +
                 "\n\nAccount Number: " + getAccountNo() +
                 "\nBalance: " + getBalance() +
                 "\nAccount Type: Cheque" +
                 "\nBranch Name: " + getBranchName();
+
         if (isIndividual()) {
             s = s + p;
         }

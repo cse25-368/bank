@@ -15,33 +15,30 @@ public class CreateAccountBoundary {
     private ToggleGroup accountType, customerType;
     @FXML
     private TextField address, id, name, number, password, surname, other;
-
     @FXML
     private Label addressLabel, idLabel, introText, nameLabel, numberLabel, passwordLabel, surnameLabel, error1, error2,
             extra;
-
     @FXML
     private RadioButton individual, investment, cheque, organisation, savings;
-
     @FXML
     private Button previous, save;
 
     // determining account type
     @FXML
     void accountType(ActionEvent event) {
-       String acts=""; 
-       if (cheque.isSelected()) {
-            acts="Cheque";
+        String type = "";
+        if (cheque.isSelected()) {
+            type = "Cheque";
         } else if (investment.isSelected()) {
-            acts="Investment";
+            type = "Investment";
         } else if (savings.isSelected()) {
-            acts="Savings";
+            type = "Savings";
         } else {
             error2.setText("Please select an option!");
         }
-        create.userTypeKinda(acts);
+        create.defineAccountType(type);
     }
-    
+
     // create new account for a customer
     @FXML
     void newAccount(ActionEvent event) {
@@ -49,37 +46,25 @@ public class CreateAccountBoundary {
                 password.getText(), other.getText());
     }
 
-    // determining customer type 
-  /*      @FXML
+    @FXML
     void userType(ActionEvent event) {
+
+        String type = "";
         if (individual.isSelected()) {
-            create.forIndividual();
+            type = "Individual";
         } else if (organisation.isSelected()) {
-            create.forOrganisation();
+            type = "Organisation";
         } else {
             error1.setText("Please select an option!");
         }
-
-    }*/
-
-       @FXML
-    void userType(ActionEvent event) {
-        String act="";
-        if (individual.isSelected()) {
-            act="Individual";
-        } else if (organisation.isSelected()) {
-           act="Organisation";
-        } else {
-            error1.setText("Please select an option!");
-        }
-create.userTypeKind(act);
+        create.defineCustomerType(type);
     }
 
-    // load previous scene 
+    // load previous scene
     @FXML
     void previousScreen(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("login.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
+
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

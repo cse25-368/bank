@@ -4,26 +4,30 @@ public class CreateAccountController {
     private String userType;
     private String accType;
     private String accNo;
-    private CustomerDAO reg = new CustomerDAO();
-    private AccountDAO acc = new AccountDAO();
+    private CustomerDAO registerCustomer = new CustomerDAO();
+    private AccountDAO registerAccount = new AccountDAO();
 
-       //customer
-         public void userTypeKind(String what) {
-        this.userType = what; }
-//account
-         public void userTypeKinda(String whats) {
-        this.accType = whats; }
+    // assigns customer type
+    public void defineCustomerType(String type) {
+        this.userType = type;
+    }
+
+    // assigns account type
+    public void defineAccountType(String type) {
+        this.accType = type;
+    }
 
     public void register(String id, String name, String surname, String number, String address, String password,
             String other) {
 
-                  // create an account number for customer from makeAccNo()
-        accNo = makeAccNo(name, surname, id);
-        
+        accNo = generateAccNo(name, surname, id);
+
         // instantiation of customer type
         if ("Individual".equals(this.userType)) {
+
             Employer emp = new Employer(other, "01234567");
             Individual in = new Individual(surname, name, id, number, address, password, emp);
+
             if ("Cheque".equals(this.accType)) {
                 new ChequeAccount(in, in, accNo, 0, "Gaborone");
             } else if ("Investment".equals(this.accType)) {
@@ -31,8 +35,10 @@ public class CreateAccountController {
             } else {
                 new SavingsAccount(in, accNo, 0, "Gaborone");
             }
+
         } else {
             Organisation org = new Organisation(other, name, id, number, address, password);
+
             if ("Cheque".equals(this.accType)) {
                 new ChequeAccount(org, accNo, 0, "Gaborone");
             } else if ("Investment".equals(this.accType)) {
@@ -41,41 +47,17 @@ public class CreateAccountController {
                 new SavingsAccount(org, accNo, 0, "Gaborone");
             }
         }
-        
-      
 
         // insert new customer record
-        reg.registerCustomer(id, this.userType, password, name, surname, number, address, other);
+        registerCustomer.registerCustomer(id, this.userType, password, name, surname, number, address, other);
 
         // insert new account record
-        acc.createAccount(accNo, id, this.accType, "Gaborone", 0);
+        registerAccount.createAccount(accNo, id, this.accType, "Gaborone", 0);
 
     }
 
-    // determines customer and account type
-    /*public void forIndividual() {
-        this.userType = "Individual";
-    }
-
-    public void forOrganisation() {
-        this.userType = "Organisation";
-    }*/
-
-
-   /*public void forCheque() {
-        this.accType = "Cheque";
-    }
-
-    public void forInvestment() {
-        this.accType = "Investment";
-    }
-
-    public void forSavings() {
-        this.accType = "Savings";
-    } */ 
-
-    // generate account number
-    public String makeAccNo(String name, String surname, String id) {
+    // generates an account number for customer
+    public String generateAccNo(String name, String surname, String id) {
         String type;
         String accNo;
 

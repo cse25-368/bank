@@ -23,4 +23,30 @@ public class TransactionDAO {
         return false;
     }
 
+    public String getTransactionHistory(String id) {
+        StringBuilder history = new StringBuilder();
+        String sql = "SELECT * FROM transaction WHERE CustomerID = ? ORDER BY date DESC";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                String date = rs.getString("date");
+                String type = rs.getString("type");
+                double amount = rs.getDouble("amount");
+                double balance = rs.getDouble("balance");
+
+                history.append(String.format("%s - %s: %.2f, Balance: %.2f%n", date, type, amount, balance));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return history.toString();
+    }
+
 }

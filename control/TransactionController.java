@@ -1,34 +1,27 @@
 
 public class TransactionController {
 
-   TransactionDAO trans = new TransactionDAO();
-   String id;
-   Customer cus;
-   LoginBoundary lo = new LoginBoundary();
+   private final TransactionDAO transaction = new TransactionDAO();
+   private final String id;
+   HomeController use;
    Account account;
    ChequeAccount chequeAccount;
-   //private String userID;
 
-  public TransactionController() {
-      this.id = lo.getUser();
+   public TransactionController(String id) {
+      
+      this.id = id;
       this.account.getCustomer().getId().equals(id);
    }
- /*
-    public TransactionController() {
-        this.id = this.userID;
-        this.account.getCustomer().getId().equals(id);
-    }
 
-    // retrieves customer ID belonging to logged in user
-    public String getUser(String name) {
-        userID = name;
-        return userID;
-    }*/
+   public String getId() {
+      return id;
+   }
 
    public void confirmDeposit(double amount) {
+
       account.deposit(amount);
       double balance = account.getBalance();
-      trans.updateBalance(id, balance);
+      transaction.updateBalance(id, balance);
    }
 
    public void confirmWithdrawal(double amount) {

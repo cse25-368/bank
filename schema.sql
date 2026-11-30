@@ -15,5 +15,5 @@ AccType varchar(30), BranchName varchar(30), Balance decimal
 );
 
 create table transactions(
-Type varchar(30), Amount decimal, Date date, Time time, AccountNo varchar(7) foreign key references account(accNo)
+Type varchar(30), Amount decimal, Date date, Time time, AccountNo varchar(7) foreign key references account(accNo), CustomerID varchar(9) foreign key references customer(id)
 );

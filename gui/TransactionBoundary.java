@@ -10,16 +10,20 @@ import javafx.scene.control.*;
 
 public class TransactionBoundary extends Application {
 
-    TransactionController transaction = new TransactionController();
+    TransactionController transaction;
+    private String userId;
 
     @FXML
     private Button cancelButton, cancelButton1, confirmButton, confirmButton1;
-
     @FXML
     private Label amountLabel;
-
     @FXML
     private TextField withdrawAmount, depositAmount;
+
+    public void init(String userId) {
+        this.userId = userId;
+        this.transaction = new TransactionController(userId);
+    }
 
     @FXML
     void previousScreen(ActionEvent event) throws IOException {
@@ -27,13 +31,16 @@ public class TransactionBoundary extends Application {
                 getClass().getResource("home.fxml"));
         Parent root = loader.load();
 
+        HomeBoundary homeBoundary = loader.getController();
+        homeBoundary.init(userId);
+
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         stage.getScene().setRoot(root);
         stage.show();
     }
 
-// clear keyed in input
+    // clear keyed in input
     @FXML
     void cancelButtonDeposit(ActionEvent event) {
         depositAmount.clear();
@@ -44,7 +51,7 @@ public class TransactionBoundary extends Application {
         withdrawAmount.clear();
     }
 
-// processes input taken 
+    // processes input taken
     @FXML
     void makeDeposit(ActionEvent event) {
         transaction.confirmDeposit(Double.parseDouble(depositAmount.getText()));
@@ -57,26 +64,14 @@ public class TransactionBoundary extends Application {
 
     public void start(Stage stage) throws Exception {
 
-        // load FXML file
-
         Parent parent = FXMLLoader.load(getClass().getResource("transaction.fxml"));
 
-        // build scene graph
-
         Scene scene = new Scene(parent);
-
-        // display window under scene graph
 
         stage.setTitle("Transaction Page");
         stage.setScene(scene);
         stage.show();
 
     }
-
-   /*  public static void main(String[] args) {
-
-        // launch application method inherited from Application
-        launch(args);
-    }*/
 
 }

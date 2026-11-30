@@ -36,12 +36,6 @@ public abstract class Customer {
         return hist;
     }
 
-    /*
-     * public Account getAccountNo() {
-     * return accountNo;
-     * }
-     */
-
     public String getName() {
         return name;
     }
@@ -83,6 +77,7 @@ public abstract class Customer {
     }
 
     public String toString() {
+
         String s = "Customer Information" + "\n\nName: " + name +
                 "\nID: " + id +
                 "\nNumber: " + number +
@@ -90,4 +85,5 @@ public abstract class Customer {
                 "\nCustomer History: " + history;
         return s;
     }
+
 }

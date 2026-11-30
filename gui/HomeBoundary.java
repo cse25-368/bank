@@ -9,55 +9,61 @@ import javafx.scene.control.*;
 
 public class HomeBoundary extends Application {
 
-    HomeController home = new HomeController();
-  
+    private HomeController home;
+    private String userId;
 
     @FXML
     private Label chBalance, introText, saBalance, inBalance, historyLabel;
-
     @FXML
-    private Button nextScreen, previous;
-
+    private TextArea history;
     @FXML
-    private Pagination history;
-
+    private Button nextScreen, historyBtn;
     @FXML
     private MenuItem chequeBalance, investmentBalance, savingsBalance;
+
+    public void init(String userId) {
+        this.userId = userId;
+        this.home = new HomeController(userId);
+    }
 
     // display of balance of account type cheque
     @FXML
     void viewChequeBalance(ActionEvent event) {
-        home.cheqBalance();
 
-        chBalance.setText("Balance: " + home);
+        chBalance.setText("Balance: " + home.cheqBalance());
     }
 
     // display of balance of account type investment
     @FXML
     void viewInvestmentBalance(ActionEvent event) {
-        home.invBalance();
-        inBalance.setText("Balance: " + home);
+
+        inBalance.setText("Balance: " + home.invBalance());
     }
 
     // display of balance of account type savings
     @FXML
     void viewSavingsBalance(ActionEvent event) {
-        home.savBalance();
-        saBalance.setText("Balance: " + home);
+
+        saBalance.setText("Balance: " + home.savBalance());
     }
 
     // display of transaction history for all account types
     @FXML
     void viewHistory(ActionEvent event) {
-        historyLabel.setText("Transaction History for " + home.getId() + "\n\n" + home.history());
+        historyLabel.setText("Transaction History for " + home.getId());
+        history.setText("\n\n" + home.history());
     }
 
-    // load scene to deposit/withdraw
+    // load scene to deposit and withdraw funds from account types
     @FXML
     void nextScreen(ActionEvent event) throws IOException {
+
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("transaction.fxml"));
         Parent root = loader.load();
+
+        TransactionBoundary transactionBoundary = loader.getController();
+        transactionBoundary.init(userId);
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -67,26 +73,14 @@ public class HomeBoundary extends Application {
 
     public void start(Stage stage) throws Exception {
 
-        // load FXML file
-
         Parent parent = FXMLLoader.load(getClass().getResource("home.fxml"));
 
-        // build scene graph
-
         Scene scene = new Scene(parent);
-
-        // display window under scene graph
 
         stage.setTitle("Astral Finance");
         stage.setScene(scene);
         stage.show();
 
-    }
-
-    public static void main(String[] args) {
-
-        // launch application method inherited from Application
-        launch(args);
     }
 
 }
