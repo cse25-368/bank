@@ -31,7 +31,7 @@ public class CustomerDAO {
         }
 
         return false;
-    }     
+    }
 
     // registering organisation customer type
     public boolean registerCustomer(String id, String type, String password, String name, String number,
@@ -80,4 +80,24 @@ public class CustomerDAO {
 
         return false;
     }
+
+    // determine if record of customer exists
+    public boolean verifyCustomerExistence(String id) {
+        String sql = "SELECT id FROM customer WHERE id=?";
+
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
 }

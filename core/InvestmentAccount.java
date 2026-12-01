@@ -3,24 +3,22 @@ import java.time.LocalDate;
 
 public class InvestmentAccount extends Account implements InterestPayable {
 
-    private Customer id;
+    private Customer customer;
     private double INTEREST_RATE = 0.05;
     private static final double INITIAL_DEPOSIT = 500;
-    private double openingBalance;
-
-    public InvestmentAccount(Customer id) {
-        super(id);
+   
+    public InvestmentAccount(Customer customer) {
+        super(customer);
     }
 
-    public InvestmentAccount(Customer id, String accountNo, double balance, String branchName, double initialDeposit) {
+    public InvestmentAccount(Customer customer, String accountNo, double balance, String branchName,
+            double initialDeposit) {
 
-        super(id, accountNo, balance, branchName);
+        super(customer, accountNo, balance, branchName);
 
         if (initialDeposit == INITIAL_DEPOSIT) {
-            this.openingBalance = INITIAL_DEPOSIT;
+            this.setBalance(INITIAL_DEPOSIT);
         }
-        this.setBalance(openingBalance);
-
     }
 
     public void withdraw(double amount) {
@@ -28,7 +26,7 @@ public class InvestmentAccount extends Account implements InterestPayable {
         if (getBalance() >= amount) {
 
             setBalance(getBalance() - amount);
-            id.addTransaction("Withdraw", amount);
+            customer.addTransaction("Withdraw", amount);
         } else {
             System.out.println("ERROR: Insufficient funds!");
         }
@@ -40,7 +38,7 @@ public class InvestmentAccount extends Account implements InterestPayable {
         if (today.getDayOfMonth() == 28) {
             double interest = getBalance() * INTEREST_RATE;
             setBalance(getBalance() + interest);
-            id.addTransaction("Interest", interest);
+            customer.addTransaction("Interest", interest);
         }
     }
 

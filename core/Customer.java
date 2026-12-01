@@ -16,6 +16,11 @@ public abstract class Customer {
         this.address = address;
         this.password = password;
     }
+    
+     public Customer(String id) {
+        this.id = id;
+        
+    }
 
     public Customer(String id, String password) {
         this.id = id;

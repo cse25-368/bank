@@ -19,6 +19,14 @@ public class TransactionBoundary extends Application {
     private Label amountLabel;
     @FXML
     private TextField withdrawAmount, depositAmount;
+    @FXML
+    private ChoiceBox<String> depositAccountChoiceBox, withdrawAccountChoiceBox;
+
+    @FXML
+    public void initialize() {
+        depositAccountChoiceBox.getItems().addAll("Cheque", "Savings", "Investment");
+        withdrawAccountChoiceBox.getItems().addAll("Cheque", "Investment");
+    }
 
     public void init(String userId) {
         this.userId = userId;
@@ -44,22 +52,49 @@ public class TransactionBoundary extends Application {
     @FXML
     void cancelButtonDeposit(ActionEvent event) {
         depositAmount.clear();
+        depositAccountChoiceBox.setValue(null);
     }
 
     @FXML
     void cancelButtonWithdraw(ActionEvent event) {
         withdrawAmount.clear();
+        withdrawAccountChoiceBox.setValue(null);
     }
 
     // processes input taken
     @FXML
     void makeDeposit(ActionEvent event) {
-        transaction.confirmDeposit(Double.parseDouble(depositAmount.getText()));
+        String type = depositAccountChoiceBox.getValue();
+
+        if (type == null) {
+            amountLabel.setText("Please select an account type");
+            return;
+        }
+        try {
+            transaction.confirmDeposit(type, Double.parseDouble(depositAmount.getText()));
+            depositAmount.clear();
+            depositAccountChoiceBox.setValue(null);
+        } catch (NumberFormatException e) {
+            amountLabel.setText("Please enter a valid amount");
+        }
+
     }
 
     @FXML
     void makeWithdrawal(ActionEvent event) {
-        transaction.confirmWithdrawal(Double.parseDouble(withdrawAmount.getText()));
+        String type = withdrawAccountChoiceBox.getValue();
+
+        if (type == null) {
+            amountLabel.setText("Please select an account type");
+            return;
+        }
+        try {
+            transaction.confirmWithdrawal(type, Double.parseDouble(withdrawAmount.getText()));
+            withdrawAmount.clear();
+            withdrawAccountChoiceBox.setValue(null);
+        } catch (NumberFormatException e) {
+            amountLabel.setText("Please enter a valid amount");
+        }
     }
 
     public void start(Stage stage) throws Exception {

@@ -11,9 +11,8 @@ import java.io.IOException;
 public class LoginBoundary extends Application {
 
     private LoginController auth = new LoginController();
-    private String userID;
-
-    @FXML
+    
+        @FXML
     private Label introText, errorMessage, password, userName;
     @FXML
     private Button newAccountButton, cancelButton, loginButton;
@@ -51,9 +50,12 @@ public class LoginBoundary extends Application {
         boolean valid = auth.login(userNameEntered.getText(), passwordEntered.getText());
 
         if (valid) {
-            setUser(name);
+           // getID.init(name);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("home.fxml"));
             Parent root = loader.load();
+
+            HomeBoundary homeBoundary = loader.getController();
+        homeBoundary.init(name);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(root);
@@ -64,18 +66,7 @@ public class LoginBoundary extends Application {
         }
     }
 
-    // retrieves customer ID belonging to logged in user
-    public String getUser() {
-
-        return userID;
-    }
-
-    public void setUser(String name) {
-        this.userID = name;
-
-    }
-
-    public void start(Stage stage) throws Exception {
+       public void start(Stage stage) throws Exception {
 
         Parent parent = FXMLLoader.load(getClass().getResource("login.fxml"));
 

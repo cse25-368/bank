@@ -12,6 +12,10 @@ public class Individual extends Customer {
         this.employer = employer;
     }
 
+    public Individual(String id) {
+        super(id);
+    }
+
     public Individual(String id, String password) {
         super(id, password);
     }

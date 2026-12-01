@@ -8,6 +8,10 @@ public class Organisation extends Customer {
         this.tradingName = tradingName;
     }
 
+    public Organisation(String id) {
+        super(id);
+    }
+
     public Organisation(String id, String password) {
         super(id, password);
     }

@@ -55,10 +55,11 @@ public abstract class Account {
 
         if (deposit > 0 && deposit != 0) {
             this.balance += deposit;
+            customer.addTransaction("Deposit", deposit);
         } else {
             System.out.println("ERROR: Invalid transaction amount!");
         }
-        customer.addTransaction("Deposit", deposit);
+
     }
 
     public String toString() {

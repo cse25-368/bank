@@ -3,6 +3,7 @@ public class HomeController {
 
     AccountDAO dao = new AccountDAO();
     private final String id;
+    private String accNo;
 
     public HomeController(String id) {
         this.id = id;
@@ -14,7 +15,25 @@ public class HomeController {
 
     public double cheqBalance() {
 
-        double balance = dao.getBalance(id, "cheque");
+        accNo = dao.getAccountNo(id, "Cheque");
+
+        double balance = dao.getBalance(accNo, "Cheque");
+        return balance;
+    }
+
+    public double invBalance() {
+
+        accNo = dao.getAccountNo(id, "Investment");
+
+        double balance = dao.getBalance(accNo, "Investment");
+        return balance;
+    }
+
+    public double savBalance() {
+
+        accNo = dao.getAccountNo(id, "Savings");
+
+        double balance = dao.getBalance(accNo, "Savings");
         return balance;
     }
 
@@ -26,13 +45,4 @@ public class HomeController {
         return history;
     }
 
-    public double invBalance() {
-        double balance = dao.getBalance(id, "investment");
-        return balance;
-    }
-
-    public double savBalance() {
-        double balance = dao.getBalance(id, "savings");
-        return balance;
-    }
 }
