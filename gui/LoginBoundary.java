@@ -10,7 +10,7 @@ import java.io.IOException;
 
 public class LoginBoundary extends Application {
 
-    private LoginController auth = new LoginController();
+    private LoginController authenticate = new LoginController();
 
     @FXML
     private Label introText, errorMessage, password, userName;
@@ -51,7 +51,7 @@ public class LoginBoundary extends Application {
     void loginButtonListener(ActionEvent event) throws IOException {
 
         String name = userNameEntered.getText();
-        boolean valid = auth.login(userNameEntered.getText().trim(), passwordEntered.getText().trim());
+        boolean valid = authenticate.login(userNameEntered.getText().trim(), passwordEntered.getText().trim());
 
         if (valid) {
             
