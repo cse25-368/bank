@@ -6,6 +6,7 @@ public class CreateAccountController {
     private String accNo;
     private CustomerDAO registerCustomer = new CustomerDAO();
     private AccountDAO registerAccount = new AccountDAO();
+    private Account account;
 
     // assigns customer type
     public void defineCustomerType(String type) {
@@ -29,11 +30,11 @@ public class CreateAccountController {
             Individual in = new Individual(surname, name, id, number, address, password, emp);
 
             if ("Cheque".equals(this.accType)) {
-                new ChequeAccount(in, in, accNo, 0, "Astralysis");
+                account = new ChequeAccount(in, in, accNo, 0.0, "Astralysis");
             } else if ("Investment".equals(this.accType)) {
-                new InvestmentAccount(in, accNo, 0, "Astralysis", 500);
+                account = new InvestmentAccount(in, accNo, 0.0, "Astralysis", 500.0);
             } else {
-                new SavingsAccount(in, accNo, 0, "Astralysis");
+                account = new SavingsAccount(in, accNo, 0.0, "Astralysis");
             }
 
             // insert new customer record for individual
@@ -48,11 +49,11 @@ public class CreateAccountController {
             accNo = generateAccNo(name, id);
 
             if ("Cheque".equals(this.accType)) {
-                new ChequeAccount(org, accNo, 0, "Astralysis");
+                account = new ChequeAccount(org, accNo, 0.0, "Astralysis");
             } else if ("Investment".equals(this.accType)) {
-                new InvestmentAccount(org, accNo, 500, "Astralysis", 500);
+                account = new InvestmentAccount(org, accNo, 0.0, "Astralysis", 500.0);
             } else {
-                new SavingsAccount(org, accNo, 0, "Astralysis");
+                account = new SavingsAccount(org, accNo, 0.0, "Astralysis");
             }
 
             // insert new customer record for organisation
@@ -63,7 +64,7 @@ public class CreateAccountController {
         }
 
         // insert new account record
-        registerAccount.createAccount(accNo, id, this.accType, "Gaborone", 0);
+        registerAccount.createAccount(accNo, id, this.accType, "Astralysis", account.getBalance());
 
     }
 
@@ -98,7 +99,7 @@ public class CreateAccountController {
             type = "3";
         }
 
-        accNo = "" + name.charAt(0) + name.charAt(1) + type + id.substring(id.length() - 4);
+        accNo = "" + name.charAt(0) + name.toUpperCase().charAt(1) + type + id.substring(id.length() - 4);
 
         return accNo;
     }

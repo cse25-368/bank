@@ -1,9 +1,13 @@
+
+import java.util.ArrayList;
+
 public abstract class Account {
 
     private Customer customer;
     private String accountNo;
     private double balance;
     private String branchName;
+    private ArrayList<TransactionHistory> history = new ArrayList<>();
 
     public Account(Customer customer) {
         this.customer = customer;
@@ -14,6 +18,12 @@ public abstract class Account {
         this.accountNo = accountNo;
         this.balance = balance;
         this.branchName = branchName;
+    }
+
+    public Account(Customer customer, String accountNo, double balance) {
+        this.customer = customer;
+        this.accountNo = accountNo;
+        this.balance = balance;
     }
 
     public Customer getCustomer() {
@@ -44,22 +54,38 @@ public abstract class Account {
         return balance;
     }
 
-    public void setBalance(double deposit) {
-
-        this.balance += deposit;
-
-        customer.addTransaction("Deposit", deposit);
+    public void setBalance(double balance) {
+        this.balance = balance;
     }
 
     public void deposit(double deposit) {
 
         if (deposit > 0 && deposit != 0) {
+
             this.balance += deposit;
-            customer.addTransaction("Deposit", deposit);
+            setBalance(this.balance);
+            addTransaction("Deposit", deposit);
+
         } else {
             System.out.println("ERROR: Invalid transaction amount!");
         }
 
+    }
+
+    public void addTransaction(String transaction, double amount) {
+
+        TransactionHistory trans = new TransactionHistory(transaction, amount);
+        history.add(trans);
+
+    }
+
+    public String printHistory() {
+        
+        String hist = "";
+        for (int i = 0; i < history.size(); i++) {
+            hist += (i + 1) + ". " + history.get(i) + "\n";
+        }
+        return hist;
     }
 
     public String toString() {

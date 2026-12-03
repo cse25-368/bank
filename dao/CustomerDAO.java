@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class CustomerDAO {
 
     // registering individual customer type
-    public boolean registerCustomer(String id, String type, String password, String name, String surname, String number,
+    public void registerCustomer(String id, String type, String password, String name, String surname, String number,
             String address, String employer) {
 
         String sql = "INSERT INTO customer (id, customertype, password, firstname, lastname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -24,17 +24,16 @@ public class CustomerDAO {
             ps.setString(7, address);
             ps.setString(8, employer);
 
-            return ps.executeUpdate() > 0;
+            ps.executeUpdate();
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        return false;
     }
 
     // registering organisation customer type
-    public boolean registerCustomer(String id, String type, String password, String name, String number,
+    public void registerCustomer(String id, String type, String password, String name, String number,
             String address, String tradeName) {
 
         String sql = "INSERT INTO customer (id, customertype, password, firstname, contact, address, other) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -50,13 +49,12 @@ public class CustomerDAO {
             ps.setString(6, address);
             ps.setString(7, tradeName);
 
-            return ps.executeUpdate() > 0;
+            ps.executeUpdate();
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        return false;
     }
 
     // authentication of customer details
@@ -83,6 +81,7 @@ public class CustomerDAO {
 
     // determine if record of customer exists
     public boolean verifyCustomerExistence(String id) {
+
         String sql = "SELECT id FROM customer WHERE id=?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -100,4 +99,32 @@ public class CustomerDAO {
         return false;
     }
 
+    public String getName(String id) {
+
+        String sql = "SELECT firstname, lastname FROM customer WHERE id=?";
+
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String first = rs.getString("firstname");
+                    String last = rs.getString("lastname");
+
+                    if (last == null) {
+                        last = "";
+                    }
+
+                    return (first + " " + last).trim();
+                }
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
 }

@@ -4,24 +4,31 @@ import java.time.LocalDate;
 public class SavingsAccount extends Account implements InterestPayable {
 
     private static final double INTEREST_RATE = 0.0005;
-    private Customer id;
 
-    public SavingsAccount(Customer id) {
-        super(id);
+    public SavingsAccount(Customer customer) {
+        super(customer);
     }
 
-    public SavingsAccount(Customer id, String accountNo, double balance, String branchName) {
+    public SavingsAccount(Customer customer, String accountNo, double balance) {
 
-        super(id, accountNo, balance, branchName);
+        super(customer, accountNo, balance);
+    }
+
+    public SavingsAccount(Customer customer, String accountNo, double balance, String branchName) {
+
+        super(customer, accountNo, balance, branchName);
     }
 
     public void calculateInterest() {
+
         LocalDate today = LocalDate.now();
 
         if (today.getDayOfMonth() == 28) {
+
             double interest = getBalance() * INTEREST_RATE;
+
             setBalance(getBalance() + interest);
-            id.addTransaction("Interest", interest);
+            addTransaction("Interest", interest);
         }
 
     }

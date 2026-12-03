@@ -16,48 +16,50 @@ public class TransactionController {
 
    public void confirmDeposit(String accType, double amount) {
 
+      String accNo = accounts.getAccountNo(id, accType);
       Account acc = load(accType);
 
       acc.deposit(amount);
 
       double balance = acc.getBalance();
 
-      transaction.updateBalance(id, balance, accType, "Deposit", amount, accounts.getAccountNo(id, accType));
+      transaction.newTransaction(id, balance, accType, "Deposit", amount, accNo);
    }
 
    public void confirmWithdrawal(String accType, double amount) {
+
+      String accNo = accounts.getAccountNo(id, accType);
       double balance;
 
-      if (accType.equals("Cheque")) {
+      if ("Cheque".equals(accType)) {
+         ChequeAccount acc = (ChequeAccount) load(accType);
 
-         ChequeAccount cheque = (ChequeAccount)load(accType);
-         cheque.withdraw(amount);
-         balance = cheque.getBalance();
+         acc.withdraw(amount);
+         balance = acc.getBalance();
 
       } else {
-         InvestmentAccount investment = (InvestmentAccount) load(accType);
-         investment.withdraw(amount);
-         balance = investment.getBalance();
+         InvestmentAccount acc = (InvestmentAccount) load(accType);
 
+         acc.withdraw(amount);
+         balance = acc.getBalance();
       }
-      transaction.updateBalance(id, balance, accType, "Withdrawal", amount, accounts.getAccountNo(id, accType));
-
+      transaction.newTransaction(id, balance, accType, "Withdrawal", amount, accNo);
    }
 
    private Account load(String accType) {
 
-      double balance = accounts.getBalance(id, accType);
-
+      String accNo = accounts.getAccountNo(id, accType);
+      double balance = accounts.getBalance(accNo, accType);
       Customer customer = new Individual(id);
 
       switch (accType) {
 
          case "Cheque":
-            return new ChequeAccount(customer, accounts.getAccountNo(id, accType), balance, "Gaborone");
+            return new ChequeAccount(customer, accNo, balance);
          case "Investment":
-            return new InvestmentAccount(customer, accounts.getAccountNo(id, accType), balance, "Gaborone", 500);
+            return new InvestmentAccount(customer, accNo, balance);
          case "Savings":
-            return new SavingsAccount(customer, accounts.getAccountNo(id, accType), balance, "Gaborone");
+            return new SavingsAccount(customer, accNo, balance);
          default:
             throw new IllegalArgumentException("Unknown account type: " + accType);
       }

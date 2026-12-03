@@ -13,11 +13,18 @@ public class HomeController {
         return id;
     }
 
+    public String getAccNo(String accountType) {
+
+        accNo = dao.getAccountNo(id, accountType);
+
+        return accNo;
+    }
+
     public double cheqBalance() {
 
         accNo = dao.getAccountNo(id, "Cheque");
-
         double balance = dao.getBalance(accNo, "Cheque");
+
         return balance;
     }
 
@@ -35,6 +42,12 @@ public class HomeController {
 
         double balance = dao.getBalance(accNo, "Savings");
         return balance;
+    }
+
+    public String name() {
+        CustomerDAO dao = new CustomerDAO();
+        String name = dao.getName(id);
+        return name;
     }
 
     public String history() {

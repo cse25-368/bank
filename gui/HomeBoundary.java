@@ -3,6 +3,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
 import javafx.stage.Stage;
+import javafx.event.Event;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -13,13 +14,15 @@ public class HomeBoundary extends Application {
     private String userId;
 
     @FXML
-    private Label chBalance, introText, saBalance, inBalance, historyLabel;
+    private Label introText, historyLabel;
     @FXML
     private TextArea history;
     @FXML
     private Button nextScreen, historyBtn;
     @FXML
-    private MenuItem chequeBalance, investmentBalance, savingsBalance;
+    private MenuItem chequeBalance, investmentBalance, savingsBalance, chequeAccNo, investmentAccNo, savingsAccNo;
+    @FXML
+    private MenuButton chequeMenu, investmentMenu, savingsMenu;
 
     public void init(String userId) {
         this.userId = userId;
@@ -28,38 +31,40 @@ public class HomeBoundary extends Application {
 
     // display of balance of account type cheque
     @FXML
-    void viewChequeBalance(ActionEvent event) {
+    void viewChequeMenu(Event event) {
 
-        chBalance.setText("Balance: " + home.cheqBalance());
+        chequeBalance.setText("Balance: " + this.home.cheqBalance());
+        chequeAccNo.setText("Account No: " + this.home.getAccNo("Cheque"));
     }
 
     // display of balance of account type investment
     @FXML
-    void viewInvestmentBalance(ActionEvent event) {
+    void viewInvestmentMenu(Event event) {
 
-        inBalance.setText("Balance: " + home.invBalance());
+        investmentBalance.setText("Balance: " + this.home.invBalance());
+        investmentAccNo.setText("Account No: " + this.home.getAccNo("Investment"));
     }
 
     // display of balance of account type savings
     @FXML
-    void viewSavingsBalance(ActionEvent event) {
+    void viewSavingsMenu(Event event) {
 
-        saBalance.setText("Balance: " + home.savBalance());
+        savingsBalance.setText("Balance: " + this.home.savBalance());
+        savingsAccNo.setText("Account No: " + this.home.getAccNo("Savings"));
     }
 
     // display of transaction history for all account types
     @FXML
     void viewHistory(ActionEvent event) {
-        historyLabel.setText("Transaction History for " + home.getId());
-        history.setText("\n\n" + home.history());
+        historyLabel.setText("Transaction History for " + this.home.name());
+        history.setText("\n\n" + this.home.history());
     }
 
     // load scene to deposit and withdraw funds from account types
     @FXML
     void nextScreen(ActionEvent event) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("transaction.fxml"));
+        FXMLLoader loader = new FXMLLoader( getClass().getResource("transaction.fxml"));
         Parent root = loader.load();
 
         TransactionBoundary transactionBoundary = loader.getController();
@@ -68,6 +73,7 @@ public class HomeBoundary extends Application {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         stage.getScene().setRoot(root);
+        stage.sizeToScene();   
         stage.show();
     }
 
@@ -77,8 +83,9 @@ public class HomeBoundary extends Application {
 
         Scene scene = new Scene(parent);
 
-        stage.setTitle("Astral Finance");
+        stage.setTitle("Astral Finance Home");
         stage.setScene(scene);
+        stage.sizeToScene();   
         stage.show();
 
     }

@@ -11,8 +11,8 @@ import java.io.IOException;
 public class LoginBoundary extends Application {
 
     private LoginController auth = new LoginController();
-    
-        @FXML
+
+    @FXML
     private Label introText, errorMessage, password, userName;
     @FXML
     private Button newAccountButton, cancelButton, loginButton;
@@ -24,18 +24,21 @@ public class LoginBoundary extends Application {
     // load scene to registration form
     @FXML
     void createNewAccount(ActionEvent event) throws IOException {
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("create.fxml"));
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         stage.getScene().setRoot(root);
+        stage.sizeToScene();   
         stage.show();
     }
 
     // clear keyed in text
     @FXML
     void cancelButtonListener(ActionEvent event) {
+
         if (!userNameEntered.getText().isBlank() || !passwordEntered.getText().isBlank()) {
             userNameEntered.clear();
             passwordEntered.clear();
@@ -46,34 +49,38 @@ public class LoginBoundary extends Application {
     // confirm authentication of customer to load homepage
     @FXML
     void loginButtonListener(ActionEvent event) throws IOException {
+
         String name = userNameEntered.getText();
-        boolean valid = auth.login(userNameEntered.getText(), passwordEntered.getText());
+        boolean valid = auth.login(userNameEntered.getText().trim(), passwordEntered.getText().trim());
 
         if (valid) {
-           // getID.init(name);
+            
             FXMLLoader loader = new FXMLLoader(getClass().getResource("home.fxml"));
             Parent root = loader.load();
 
             HomeBoundary homeBoundary = loader.getController();
-        homeBoundary.init(name);
+            homeBoundary.init(name);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.getScene().setRoot(root);
+            stage.sizeToScene();
             stage.show();
+            
         } else {
             errorMessage.setText("Invalid Credentials");
 
         }
     }
 
-       public void start(Stage stage) throws Exception {
+    public void start(Stage stage) throws Exception {
 
         Parent parent = FXMLLoader.load(getClass().getResource("login.fxml"));
 
         Scene scene = new Scene(parent);
 
-        stage.setTitle("Astral Finance Home");
+        stage.setTitle("Astral Finance");
         stage.setScene(scene);
+        stage.sizeToScene();   
         stage.show();
     }
 

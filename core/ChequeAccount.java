@@ -1,30 +1,35 @@
 public class ChequeAccount extends Account {
 
     private Individual employer;
-    private Individual indId;
-    private Organisation orgId;
+    private Individual individual;
+    private Organisation organisation;
 
-    public ChequeAccount(Customer id) {
-        super(id);
+    public ChequeAccount(Customer customer) {
+        super(customer);
     }
 
-    public ChequeAccount(Individual employer, Customer id, String accountNo, double balance, String branchName) {
-        super(id, accountNo, balance, branchName);
-        this.indId = (Individual) id;
+    public ChequeAccount(Customer customer, String accountNo, double balance) {
+
+        super(customer, accountNo, balance);
+    }
+
+    public ChequeAccount(Individual employer, Customer customer, String accountNo, double balance, String branchName) {
+        super(customer, accountNo, balance, branchName);
+        this.individual = (Individual)getCustomer();
         this.employer = employer;
     }
 
-    public ChequeAccount(Customer id, String accountNo, double balance, String branchName) {
-        super(id, accountNo, balance, branchName);
-        this.orgId = (Organisation) id;
+    public ChequeAccount(Customer customer, String accountNo, double balance, String branchName) {
+        super(customer, accountNo, balance, branchName);
+        this.organisation = (Organisation) getCustomer();
     }
 
     public boolean isIndividual() {
-        return indId != null;
+        return individual != null;
     }
 
     public boolean isOrganisation() {
-        return orgId != null;
+        return organisation != null;
     }
 
     public String getHolderType() {
@@ -41,10 +46,10 @@ public class ChequeAccount extends Account {
 
             setBalance(getBalance() - amount);
             if (getHolderType().equals("Individual")) {
-                indId.addTransaction("Withdraw", amount);
+                addTransaction("Withdraw", amount);
 
             } else {
-                orgId.addTransaction("Withdraw", amount);
+                addTransaction("Withdraw", amount);
             }
 
         } else {

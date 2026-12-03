@@ -1,5 +1,6 @@
 
 import java.io.IOException;
+import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,6 +24,13 @@ public class CreateAccountBoundary {
     @FXML
     private Button previous, save;
 
+    private List<TextInputControl> textFields;
+
+    @FXML
+    public void initialize() {
+        textFields = List.of(address, id, name, number, password, surname, other);
+    }
+
     // determining account type
     @FXML
     void accountType(ActionEvent event) {
@@ -42,8 +50,11 @@ public class CreateAccountBoundary {
     // create new account for a customer
     @FXML
     void newAccount(ActionEvent event) {
+
         create.register(id.getText(), name.getText(), surname.getText(), number.getText(), address.getText(),
                 password.getText(), other.getText());
+
+        textFields.forEach(TextInputControl::clear);
     }
 
     @FXML
@@ -63,6 +74,7 @@ public class CreateAccountBoundary {
     // load previous scene
     @FXML
     void previousScreen(ActionEvent event) throws IOException {
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
 
         Parent root = loader.load();
@@ -71,6 +83,20 @@ public class CreateAccountBoundary {
 
         stage.getScene().setRoot(root);
         stage.show();
+    }
+
+     @FXML
+    public void start(Stage stage) throws Exception {
+
+        Parent parent = FXMLLoader.load(getClass().getResource("home.fxml"));
+
+        Scene scene = new Scene(parent);
+
+        stage.setTitle("Astral Finance");
+        stage.setScene(scene);
+        stage.sizeToScene();   
+        stage.show();
+
     }
 
 }

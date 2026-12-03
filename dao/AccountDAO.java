@@ -5,6 +5,7 @@ public class AccountDAO {
 
     // retrieves account number of a customer
     public String getAccountNo(String id, String type) {
+
         String sql = "SELECT accno FROM account WHERE customerid = ? AND acctype = ?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -27,7 +28,7 @@ public class AccountDAO {
     }
 
     // insertion of new record for an account
-    public boolean createAccount(String accNo, String id, String type, String branchName, double balance) {
+    public void createAccount(String accNo, String id, String type, String branchName, double balance) {
 
         String sql = "INSERT INTO account (accno, customerid, acctype, branchname, balance) VALUES (?, ?, ?, ?, ?)";
 
@@ -40,13 +41,12 @@ public class AccountDAO {
             ps.setString(4, branchName);
             ps.setDouble(5, balance);
 
-            return ps.executeUpdate() > 0;
+            ps.executeUpdate();
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        return false;
     }
 
     public double getBalance(String accNo, String type) {

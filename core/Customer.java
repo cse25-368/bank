@@ -1,13 +1,11 @@
 
-import java.util.ArrayList;
-
 public abstract class Customer {
+
     private String name;
     private String id;
     private String number;
     private String address;
     private String password;
-    private ArrayList<TransactionHistory> history = new ArrayList<>();
 
     public Customer(String name, String id, String number, String address, String password) {
         this.name = name;
@@ -16,29 +14,15 @@ public abstract class Customer {
         this.address = address;
         this.password = password;
     }
-    
-     public Customer(String id) {
+
+    public Customer(String id) {
         this.id = id;
-        
+
     }
 
     public Customer(String id, String password) {
         this.id = id;
         this.password = password;
-    }
-
-    public void addTransaction(String transaction, double amount) {
-        TransactionHistory trans = new TransactionHistory(transaction, amount);
-        history.add(trans);
-
-    }
-
-    public String printHistory() {
-        String hist = "";
-        for (int i = 0; i < history.size(); i++) {
-            hist += (i + 1) + ". " + history.get(i) + "\n";
-        }
-        return hist;
     }
 
     public String getName() {
@@ -86,8 +70,8 @@ public abstract class Customer {
         String s = "Customer Information" + "\n\nName: " + name +
                 "\nID: " + id +
                 "\nNumber: " + number +
-                "\nAddress: " + address +
-                "\nCustomer History: " + history;
+                "\nAddress: " + address;
+
         return s;
     }
 

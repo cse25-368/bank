@@ -11,68 +11,73 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="HomeBoundary">
+<GridPane prefHeight="500.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="HomeBoundary">
   <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="242.4000244140625" minWidth="10.0" prefWidth="200.7999755859375" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="283.20004882812503" minWidth="10.0" prefWidth="207.2000244140625" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="221.39996337890625" minWidth="10.0" prefWidth="192.00002441406252" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="114.99997558593753" minHeight="10.0" prefHeight="70.19998779296878" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="180.60001220703123" minHeight="10.0" prefHeight="180.60001220703123" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Cheque" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <MenuButton fx:id="chequeMenu" mnemonicParsing="false" onShowing="#viewChequeMenu" prefHeight="30.0" prefWidth="110.0" text="Cheque" GridPane.rowIndex="1">
         <items>
-          <MenuItem fx:id="chequeBalance" mnemonicParsing="false" onAction="#viewChequeBalance" text=" ">
-               <graphic>
-                  <Label fx:id="chBalance" text="Balance:" />
-               </graphic></MenuItem>
+          <MenuItem fx:id="chequeBalance" mnemonicParsing="false" text=" " />
+            <MenuItem fx:id="chequeAccNo" mnemonicParsing="false" text=" " />
         </items>
          <GridPane.margin>
-            <Insets left="30.0" />
+            <Insets bottom="20.0" left="35.0" />
          </GridPane.margin>
       </MenuButton>
-      <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Savings" GridPane.columnIndex="1" GridPane.rowIndex="3">
+      <MenuButton fx:id="savingsMenu" mnemonicParsing="false" onShowing="#viewSavingsMenu" prefHeight="30.0" prefWidth="110.0" text="Savings" GridPane.columnIndex="2" GridPane.rowIndex="1">
         <items>
-          <MenuItem fx:id="savingsBalance" mnemonicParsing="false" onAction="#viewSavingsBalance" text=" ">
-               <graphic>
-                  <Label fx:id="saBalance" text="Balance:" />
-               </graphic></MenuItem>
+          <MenuItem fx:id="savingsBalance" mnemonicParsing="false" text=" " />
+            <MenuItem fx:id="savingsAccNo" mnemonicParsing="false" text=" " />
         </items>
          <GridPane.margin>
-            <Insets left="30.0" />
+            <Insets bottom="20.0" left="30.0" />
          </GridPane.margin>
       </MenuButton>
-      <MenuButton mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Investment" GridPane.columnIndex="1" GridPane.rowIndex="2">
+      <MenuButton fx:id="investMenu" mnemonicParsing="false" onShowing="#viewInvestmentMenu" prefHeight="30.0" prefWidth="110.0" text="Investment" GridPane.columnIndex="1" GridPane.rowIndex="1">
         <items>
-          <MenuItem fx:id="investmentBalance" mnemonicParsing="false" onAction="#viewInvestmentBalance" text=" ">
-               <graphic>
-                  <Label fx:id="inBalance" text="Balance:" />
-               </graphic></MenuItem>
+          <MenuItem fx:id="investmentBalance" mnemonicParsing="false" text=" " />
+            <MenuItem fx:id="investmentAccNo" mnemonicParsing="false" text=" " />
         </items>
          <GridPane.margin>
-            <Insets left="30.0" />
+            <Insets bottom="20.0" left="35.0" />
          </GridPane.margin>
       </MenuButton>
       <Label fx:id="introText" text="Choose account:" GridPane.columnIndex="1">
          <font>
             <Font name="Arial Nova Light" size="18.0" />
          </font>
-      </Label>
-      <Button fx:id="historyBtn" mnemonicParsing="false" onAction="#viewHistory" prefHeight="26.0" prefWidth="139.0" text="Account History" GridPane.rowIndex="1">
          <GridPane.margin>
-            <Insets left="15.0" />
+            <Insets left="10.0" />
+         </GridPane.margin>
+      </Label>
+      <Button fx:id="historyBtn" mnemonicParsing="false" onAction="#viewHistory" prefHeight="40.0" prefWidth="158.0" text="Account History" GridPane.rowIndex="2">
+         <GridPane.margin>
+            <Insets bottom="25.0" left="20.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="next" mnemonicParsing="false" onAction="#nextScreen" prefHeight="26.0" prefWidth="140.0" text="Next" GridPane.columnIndex="2" GridPane.rowIndex="2">
+      <Button fx:id="next" mnemonicParsing="false" onAction="#nextScreen" prefHeight="40.0" prefWidth="144.0" text="Next" GridPane.columnIndex="2" GridPane.rowIndex="2">
          <GridPane.margin>
-            <Insets left="15.0" />
+            <Insets bottom="25.0" left="30.0" />
          </GridPane.margin>
       </Button>
     
-      <TextArea fx:id="history" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" GridPane.rowSpan="2" />
+      <TextArea fx:id="history" prefHeight="187.0" prefWidth="602.0" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+      <Label fx:id="historyLabel" alignment="TOP_LEFT" prefHeight="27.0" prefWidth="197.0" GridPane.rowIndex="3">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <GridPane.margin>
+            <Insets bottom="150.0" />
+         </GridPane.margin>
+      </Label>
    </children>
 </GridPane>

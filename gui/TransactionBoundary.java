@@ -16,7 +16,7 @@ public class TransactionBoundary extends Application {
     @FXML
     private Button cancelButton, cancelButton1, confirmButton, confirmButton1;
     @FXML
-    private Label amountLabel;
+    private Label amountLabel, instruction, error, error1;
     @FXML
     private TextField withdrawAmount, depositAmount;
     @FXML
@@ -24,6 +24,7 @@ public class TransactionBoundary extends Application {
 
     @FXML
     public void initialize() {
+
         depositAccountChoiceBox.getItems().addAll("Cheque", "Savings", "Investment");
         withdrawAccountChoiceBox.getItems().addAll("Cheque", "Investment");
     }
@@ -35,6 +36,7 @@ public class TransactionBoundary extends Application {
 
     @FXML
     void previousScreen(ActionEvent event) throws IOException {
+
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("home.fxml"));
         Parent root = loader.load();
@@ -45,18 +47,21 @@ public class TransactionBoundary extends Application {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         stage.getScene().setRoot(root);
+        stage.sizeToScene();   
         stage.show();
     }
 
     // clear keyed in input
     @FXML
     void cancelButtonDeposit(ActionEvent event) {
+
         depositAmount.clear();
         depositAccountChoiceBox.setValue(null);
     }
 
     @FXML
     void cancelButtonWithdraw(ActionEvent event) {
+
         withdrawAmount.clear();
         withdrawAccountChoiceBox.setValue(null);
     }
@@ -64,6 +69,7 @@ public class TransactionBoundary extends Application {
     // processes input taken
     @FXML
     void makeDeposit(ActionEvent event) {
+
         String type = depositAccountChoiceBox.getValue();
 
         if (type == null) {
@@ -71,29 +77,38 @@ public class TransactionBoundary extends Application {
             return;
         }
         try {
+           
             transaction.confirmDeposit(type, Double.parseDouble(depositAmount.getText()));
+
             depositAmount.clear();
             depositAccountChoiceBox.setValue(null);
+
         } catch (NumberFormatException e) {
-            amountLabel.setText("Please enter a valid amount");
+
+            error.setText("Please enter a valid amount");
         }
 
     }
 
     @FXML
     void makeWithdrawal(ActionEvent event) {
+
         String type = withdrawAccountChoiceBox.getValue();
 
         if (type == null) {
+
             amountLabel.setText("Please select an account type");
             return;
         }
         try {
+            
             transaction.confirmWithdrawal(type, Double.parseDouble(withdrawAmount.getText()));
             withdrawAmount.clear();
             withdrawAccountChoiceBox.setValue(null);
+
         } catch (NumberFormatException e) {
-            amountLabel.setText("Please enter a valid amount");
+            
+            error1.setText("Please enter a valid amount");
         }
     }
 
@@ -105,6 +120,7 @@ public class TransactionBoundary extends Application {
 
         stage.setTitle("Transaction Page");
         stage.setScene(scene);
+        stage.sizeToScene();   
         stage.show();
 
     }

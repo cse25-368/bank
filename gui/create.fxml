@@ -7,7 +7,7 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="581.0" prefWidth="626.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CreateAccountBoundary">
+<AnchorPane prefHeight="570.0" prefWidth="610.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CreateAccountBoundary">
    <children>
       <Label fx:id="nameLabel" layoutX="75.0" layoutY="171.0" text="Name" />
       <Label fx:id="idLabel" layoutX="85.0" layoutY="241.0" text="ID" />
