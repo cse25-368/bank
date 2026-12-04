@@ -25,7 +25,7 @@ public class TransactionBoundary extends Application {
     @FXML
     public void initialize() {
 
-        depositAccountChoiceBox.getItems().addAll("Cheque", "Savings", "Investment");
+        depositAccountChoiceBox.getItems().addAll("Cheque", "Investment", "Savings");
         withdrawAccountChoiceBox.getItems().addAll("Cheque", "Investment");
     }
 
@@ -118,7 +118,6 @@ public class TransactionBoundary extends Application {
 
         Scene scene = new Scene(parent);
 
-        stage.setTitle("Transaction Page");
         stage.setScene(scene);
         stage.sizeToScene();   
         stage.show();

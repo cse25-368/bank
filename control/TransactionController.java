@@ -10,10 +10,6 @@ public class TransactionController {
       this.id = id;
    }
 
-   public String getId() {
-      return id;
-   }
-
    public void confirmDeposit(String accType, double amount) {
 
       String accNo = accounts.getAccountNo(id, accType);

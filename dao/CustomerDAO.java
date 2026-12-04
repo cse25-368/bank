@@ -99,7 +99,7 @@ public class CustomerDAO {
         return false;
     }
 
-    public String getName(String id) {
+    public String getCustomerNames(String id) {
 
         String sql = "SELECT firstname, lastname FROM customer WHERE id=?";
 
@@ -117,7 +117,7 @@ public class CustomerDAO {
                         last = "";
                     }
 
-                    return (first + " " + last).trim();
+                    return (first.trim() + " " + last.trim());
                 }
             }
             

@@ -3,7 +3,8 @@ import java.sql.*;
 
 public class TransactionDAO {
 
-    // updating balance after withdrawal or deposit transaction and inserting new record in transaction table
+    // updating balance after withdrawal or deposit transaction and inserting new
+    // record in transaction table
     public void newTransaction(String id, double balance, String accType, String label, double amount, String accNo) {
 
         String updateRecord = "UPDATE account SET balance = ? WHERE customerid = ? AND acctype = ?";
@@ -34,7 +35,8 @@ public class TransactionDAO {
     public String getTransactionHistory(String id) {
 
         StringBuilder history = new StringBuilder();
-        String sql = "SELECT acctype, type, amount, date, time FROM transactions JOIN account ON (accountNo = account.accNo) WHERE transactions.CustomerID = ? ORDER BY date DESC";
+        String sql = "SELECT acctype, type, amount, date, time FROM transactions JOIN account ON (accountNo = account.accNo)"+
+        " WHERE transactions.CustomerID = ? ORDER BY date DESC";
 
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -43,12 +45,13 @@ public class TransactionDAO {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
+
                 String acctype = rs.getString("acctype");
                 String date = rs.getString("date");
                 String type = rs.getString("type");
                 double amount = rs.getDouble("amount");
-               
-                history.append(String.format("%s | %s | %s: %.2f%n", acctype, date, type, amount));
+
+                history.append(String.format("%-10s | %-10s | %-12s | P %8.2f%n", acctype, date, type, amount));
             }
 
         } catch (SQLException e) {

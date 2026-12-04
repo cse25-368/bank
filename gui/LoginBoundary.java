@@ -62,6 +62,7 @@ public class LoginBoundary extends Application {
             homeBoundary.init(name);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setTitle("Astral Finance Home");
             stage.getScene().setRoot(root);
             stage.sizeToScene();
             stage.show();

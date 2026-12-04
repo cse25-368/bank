@@ -82,10 +82,11 @@ public class CreateAccountBoundary {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         stage.getScene().setRoot(root);
+        stage.sizeToScene();
         stage.show();
     }
 
-     @FXML
+    @FXML
     public void start(Stage stage) throws Exception {
 
         Parent parent = FXMLLoader.load(getClass().getResource("home.fxml"));
@@ -94,7 +95,7 @@ public class CreateAccountBoundary {
 
         stage.setTitle("Astral Finance");
         stage.setScene(scene);
-        stage.sizeToScene();   
+        stage.sizeToScene();
         stage.show();
 
     }

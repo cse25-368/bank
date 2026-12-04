@@ -9,10 +9,6 @@ public class HomeController {
         this.id = id;
     }
 
-    public String getId() {
-        return id;
-    }
-
     public String getAccNo(String accountType) {
 
         accNo = dao.getAccountNo(id, accountType);
@@ -20,37 +16,40 @@ public class HomeController {
         return accNo;
     }
 
-    public double cheqBalance() {
+    public String chequeBalance() {
 
         accNo = dao.getAccountNo(id, "Cheque");
         double balance = dao.getBalance(accNo, "Cheque");
 
-        return balance;
+        return String.format("P %.2f", balance);
     }
 
-    public double invBalance() {
+    public String investmentBalance() {
 
         accNo = dao.getAccountNo(id, "Investment");
 
         double balance = dao.getBalance(accNo, "Investment");
-        return balance;
+
+        return String.format("P %.2f", balance);
     }
 
-    public double savBalance() {
+    public String savingsBalance() {
 
         accNo = dao.getAccountNo(id, "Savings");
 
         double balance = dao.getBalance(accNo, "Savings");
-        return balance;
+
+        return String.format("P %.2f", balance);
     }
 
     public String name() {
+
         CustomerDAO dao = new CustomerDAO();
-        String name = dao.getName(id);
+        String name = dao.getCustomerNames(id);
         return name;
     }
 
-    public String history() {
+    public String displayHistory() {
 
         TransactionDAO transactionDAO = new TransactionDAO();
         String history = transactionDAO.getTransactionHistory(id);
